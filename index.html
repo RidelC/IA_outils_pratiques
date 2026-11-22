@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>S’approprier l’IA : fiches-scénarios pour enseignants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --paper:#f2f6f3; --card:#ffffff; --ink:#18261f; --muted:#526158; --line:#c9d6ce; --soft:#e9efeb;
+  --perso:#2b6947; --perso-bg:#e0efe6;
+  --disc:#a34b08;  --disc-bg:#f9e7d5;
+  --inter:#33538f; --inter-bg:#e2e9f7;
+  --eval:#7a3a6b;  --eval-bg:#f3e3ef;
+  --res:#46554c;   --res-bg:#e6ece8;
+  --on:#ffffff;
+  --serif:"Literata",Georgia,"Times New Roman",serif;
+  --sans:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#111a15; --card:#18231d; --ink:#e4ede8; --muted:#a0b1a7; --line:#2c3b33; --soft:#1f2c25;
+    --perso:#7ccb9f; --perso-bg:#1d3a2b;
+    --disc:#f2a663;  --disc-bg:#402a14;
+    --inter:#9db9ef; --inter-bg:#22304d;
+    --eval:#e3a9d6;  --eval-bg:#3b2336;
+    --res:#b8c8be;   --res-bg:#25332c;
+    --on:#0e1713;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#111a15; --card:#18231d; --ink:#e4ede8; --muted:#a0b1a7; --line:#2c3b33; --soft:#1f2c25;
+  --perso:#7ccb9f; --perso-bg:#1d3a2b;
+  --disc:#f2a663;  --disc-bg:#402a14;
+  --inter:#9db9ef; --inter-bg:#22304d;
+    --eval:#e3a9d6;  --eval-bg:#3b2336;
+    --res:#b8c8be;   --res-bg:#25332c;
+  --on:#0e1713;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 7.5rem)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.55}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--inter);outline-offset:2px}
+
+header.top{padding:2.2rem 0 1.4rem}
+header.top h1{font-family:var(--serif);font-weight:700;font-size:clamp(1.7rem,4.6vw,2.6rem);line-height:1.15;margin:0 0 .6rem;letter-spacing:-.01em}
+header.top p{margin:0;max-width:44rem;color:var(--muted)}
+header.top p.src{margin-top:.5rem;font-size:.92rem}
+
+.reflexes{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.75rem;margin:1.2rem 0 0;padding:0}
+.reflexes div{border-top:3px solid var(--line);padding-top:.55rem}
+.reflexes dt{font-weight:700;margin:0 0 .15rem}
+.reflexes dd{margin:0;font-size:.93rem;color:var(--muted)}
+
+nav.filtres{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding:.6rem 0 .5rem}
+.axes{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem}
+.axes button{font:inherit;font-weight:700;cursor:pointer;background:var(--card);color:var(--ink);border:2px solid var(--line);border-bottom:5px solid var(--c,var(--line));border-radius:6px;padding:.5rem .4rem .4rem;min-height:3rem;line-height:1.2}
+.axes button small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+.axes button[data-axe="perso"]{--c:var(--perso)}
+.axes button[data-axe="disc"]{--c:var(--disc)}
+.axes button[data-axe="inter"]{--c:var(--inter)}
+.axes button[aria-pressed="true"]{background:var(--c,var(--ink));color:var(--on);border-color:var(--c,var(--ink))}
+.axes button[aria-pressed="true"] small{color:inherit;opacity:.9}
+.mats{display:flex;gap:.35rem;overflow-x:auto;padding:.5rem 0 .15rem;margin:0}
+.mats[hidden]{display:none}
+.mats button{font:inherit;font-size:.9rem;cursor:pointer;white-space:nowrap;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:.25rem .8rem}
+.mats button[aria-pressed="true"]{background:var(--disc);color:var(--on);border-color:var(--disc)}
+
+.outils-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;margin:1rem 0 .4rem}
+.outils-bar .count{color:var(--muted);font-size:.92rem}
+.outils-bar .btns{display:flex;gap:.4rem;flex-wrap:wrap}
+.outils-bar button{font:inherit;font-size:.9rem;cursor:pointer;background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:6px;padding:.3rem .7rem}
+.outils-bar button:hover{background:var(--soft)}
+
+.intro-axe{margin:.2rem 0 1rem;padding:.7rem .9rem;border-left:5px solid var(--c);background:var(--cbg);border-radius:0 6px 6px 0;max-width:48rem}
+.intro-axe[data-a="perso"]{--c:var(--perso);--cbg:var(--perso-bg)}
+.intro-axe[data-a="disc"]{--c:var(--disc);--cbg:var(--disc-bg)}
+.intro-axe[data-a="inter"]{--c:var(--inter);--cbg:var(--inter-bg)}
+.intro-axe p{margin:0}
+
+h2.groupe{font-family:var(--serif);font-size:1.35rem;line-height:1.25;margin:1.8rem 0 .7rem;padding-bottom:.3rem;border-bottom:2px solid var(--c)}
+h2.groupe[data-a="perso"]{--c:var(--perso)}
+h2.groupe[data-a="disc"]{--c:var(--disc)}
+h2.groupe[data-a="inter"]{--c:var(--inter)}
+
+.fiche{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:6px;margin:0 0 .7rem}
+.fiche[data-a="perso"]{--c:var(--perso);--cbg:var(--perso-bg)}
+.fiche[data-a="disc"]{--c:var(--disc);--cbg:var(--disc-bg)}
+.fiche[data-a="inter"]{--c:var(--inter);--cbg:var(--inter-bg)}
+.fiche summary{list-style:none;cursor:pointer;padding:.85rem 3rem .85rem 1rem;position:relative}
+.fiche summary::-webkit-details-marker{display:none}
+.fiche summary::after{content:"+";position:absolute;right:1rem;top:.7rem;font-size:1.5rem;line-height:1;color:var(--c);font-weight:700}
+.fiche[open] summary::after{content:"−"}
+.fiche .ligne1{display:flex;gap:.6rem;align-items:baseline}
+.fiche .id{flex:none;font-weight:700;font-size:.85rem;background:var(--cbg);color:var(--c);border-radius:4px;padding:.05rem .45rem}
+.fiche h3{font-family:var(--serif);font-size:1.12rem;line-height:1.3;font-weight:600;margin:0}
+.fiche .obj{margin:.35rem 0 0;color:var(--muted);font-size:.95rem;max-width:46rem}
+.fiche .meta{display:flex;flex-wrap:wrap;gap:.3rem 1rem;margin-top:.5rem;font-size:.85rem;color:var(--muted)}
+.fiche .meta .niv{letter-spacing:.1em;color:var(--c)}
+.fiche .meta .tagm{font-weight:700;color:var(--c)}
+.corps{padding:.2rem 1rem 1.1rem;border-top:1px dashed var(--line);margin:0 1rem}
+.corps p{margin:.8rem 0 0;max-width:46rem}
+.corps strong.lbl{display:inline-block;margin-right:.35rem}
+.corps ol{margin:.5rem 0 0;padding-left:1.4rem;max-width:46rem}
+.corps ol li{margin:.3rem 0;padding-left:.2rem}
+.corps ol li::marker{color:var(--c);font-weight:700}
+.prompt{margin-top:.9rem;max-width:46rem;background:var(--soft);border-radius:6px;padding:.55rem .8rem .7rem}
+.prompt .ph{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.prompt button{font:inherit;font-size:.82rem;cursor:pointer;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:5px;padding:.1rem .6rem}
+.prompt pre{margin:.35rem 0 0;white-space:pre-wrap;word-break:break-word;font-family:var(--sans);font-size:.95rem}
+.vig{border-left:3px solid var(--c);padding-left:.7rem}
+.refs{font-size:.9rem;color:var(--muted)}
+.refs span{display:inline-block;margin-right:.9rem}
+.voir{font-size:.9rem}
+.voir a{margin-right:.6rem}
+
+/* Axes supplémentaires : évaluation et ressources */
+.axes button{font-size:.88rem}
+.axes button[data-axe="eval"]{--c:var(--eval)}
+.axes button[data-axe="res"]{--c:var(--res)}
+.intro-axe[data-a="eval"]{--c:var(--eval);--cbg:var(--eval-bg)}
+.intro-axe[data-a="res"]{--c:var(--res);--cbg:var(--res-bg)}
+h2.groupe[data-a="eval"]{--c:var(--eval)}
+h2.groupe[data-a="res"]{--c:var(--res)}
+.fiche[data-a="eval"]{--c:var(--eval);--cbg:var(--eval-bg)}
+
+ul.res{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:0 1.6rem}
+ul.res li{padding:.5rem 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.1rem .6rem;align-items:baseline}
+ul.res a{font-weight:700;text-decoration-thickness:1px;text-underline-offset:3px}
+ul.res a:hover{color:var(--inter)}
+ul.res .txt{font-weight:700}
+ul.res .pg{font-size:.82rem;color:var(--muted);white-space:nowrap}
+ul.res .note{flex-basis:100%;font-size:.88rem;color:var(--muted)}
+
+/* Questionnaire de départ */
+.parcours{margin:1.4rem 0 1.8rem;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1.2rem 1.2rem 1.3rem}
+.parcours h2{font-family:var(--serif);font-size:1.45rem;line-height:1.25;margin:0 0 .25rem}
+.parcours .sous{margin:0 0 1.1rem;color:var(--muted);max-width:46rem}
+.q{border:0;padding:0;margin:0 0 .95rem;min-width:0}
+.q legend{font-weight:700;padding:0;margin-bottom:.4rem}
+.pills{display:flex;flex-wrap:wrap;gap:.4rem}
+.pill{position:relative;display:block}
+.pill input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pill span{display:block;height:100%;padding:.4rem .85rem;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);line-height:1.3}
+.pill small{display:block;color:var(--muted);font-size:.8rem;max-width:15rem}
+.pill:hover span{border-color:var(--ink)}
+.pill input:checked + span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pill input:checked + span small{color:inherit;opacity:.85}
+.pill input:focus-visible + span{outline:3px solid var(--inter);outline-offset:2px}
+.q-actions{margin-top:.2rem}
+.q-actions button{font:inherit;font-size:.88rem;cursor:pointer;background:transparent;color:var(--muted);border:1.5px solid var(--line);border-radius:6px;padding:.25rem .7rem}
+.q-actions button:hover{background:var(--soft);color:var(--ink)}
+.attente{margin:1rem 0 0;color:var(--muted)}
+
+/* Parcours recommandé */
+.resultat{margin-top:1.1rem;border-top:2px solid var(--line);padding-top:1.1rem}
+.resultat h3{font-family:var(--serif);font-size:1.25rem;line-height:1.3;margin:0 0 .3rem}
+.resultat .synth{margin:0 0 1rem;max-width:46rem}
+.temps{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
+.temps > li{border-left:5px solid var(--c);padding:.05rem 0 .05rem .85rem}
+.temps > li[data-a="perso"]{--c:var(--perso);--cbg:var(--perso-bg)}
+.temps > li[data-a="disc"]{--c:var(--disc);--cbg:var(--disc-bg)}
+.temps > li[data-a="inter"]{--c:var(--inter);--cbg:var(--inter-bg)}
+.temps > li[data-a="eval"]{--c:var(--eval);--cbg:var(--eval-bg)}
+.temps h4{margin:0;font-size:1.02rem}
+.temps .t-sub{margin:.1rem 0 .5rem;color:var(--muted);font-size:.92rem}
+.raccourcis{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+.raccourci{font:inherit;text-align:left;cursor:pointer;width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:.6rem;align-items:baseline;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px;padding:.45rem .7rem}
+.raccourci[data-a="perso"]{--c:var(--perso);--cbg:var(--perso-bg)}
+.raccourci[data-a="disc"]{--c:var(--disc);--cbg:var(--disc-bg)}
+.raccourci[data-a="inter"]{--c:var(--inter);--cbg:var(--inter-bg)}
+.raccourci[data-a="eval"]{--c:var(--eval);--cbg:var(--eval-bg)}
+.raccourci:hover{background:var(--soft)}
+.raccourci .id{font-weight:700;font-size:.82rem;background:var(--cbg);color:var(--c);border-radius:4px;padding:.05rem .4rem}
+.raccourci .rd{font-size:.82rem;color:var(--muted);white-space:nowrap}
+.resultat h4.rt-res{margin:1.2rem 0 .45rem;font-size:1.02rem}
+.liens{display:flex;flex-wrap:wrap;gap:.4rem;margin:0}
+.lien{display:inline-block;text-decoration:none;font-size:.92rem;border:1.5px solid var(--line);border-radius:999px;padding:.2rem .75rem;background:var(--paper)}
+.lien:hover{border-color:var(--inter);color:var(--inter)}
+.lien small{color:var(--muted);margin-left:.4rem}
+.acces{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin-top:1.2rem;padding-top:.9rem;border-top:1px dashed var(--line)}
+.acces strong{margin-right:.3rem}
+.acces button{font:inherit;font-size:.9rem;cursor:pointer;background:var(--ink);color:var(--paper);border:0;border-radius:6px;padding:.4rem .8rem}
+.acces button:hover{opacity:.88}
+
+footer{margin:2.4rem 0 3rem;color:var(--muted);font-size:.88rem;max-width:44rem}
+
+@media (max-width:1060px){
+  .axes{grid-template-columns:repeat(3,1fr)}
+  nav.filtres{position:static}
+  html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 1rem)}
+}
+@media print{
+  :root{--paper:#fff;--card:#fff;--ink:#000;--muted:#333;--soft:#f0f0f0}
+  nav.filtres,.outils-bar .btns,.prompt button,.parcours .q,.q-actions,.acces{display:none}
+  .fiche{break-inside:avoid;page-break-inside:avoid}
+  .fiche summary::after{display:none}
+  body{font-size:10.5pt}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>S’approprier l’IA : fiches-scénarios pour enseignants</h1>
+    <p>Des scénarios courts pour se lancer seul(e), en classe avec sa discipline, en équipe ou pour repenser l’évaluation. Répondez à trois questions pour obtenir un parcours, ou parcourez directement les fiches et les ressources.</p>
+    <p class="src">« L’Intelligence Artificielle, enjeux et perspectives en contexte éducatif »</p>
+    <p class="src">© Institut International de Lancy</p>
+    <dl class="reflexes">
+      <div><dt>Contextualiser</dt><dd>Préciser le système français, le niveau, les compétences visées, et joindre un document si possible (p. 7-8).</dd></div>
+      <div><dt>Dialoguer</dt><dd>L’IA ne donne pas un résultat parfait d’emblée : affiner par relances successives (p. 9).</dd></div>
+      <div><dt>Vérifier</dt><dd>Les modèles gratuits restent basiques et hallucinent : relire et contrôler chaque production (p. 5).</dd></div>
+      <div><dt>Protéger les élèves</dt><dd>Outils nord-américains, non conformes au RGPD : usage sans création de compte, sans information personnelle (p. 5).</dd></div>
+    </dl>
+  </header>
+</div>
+
+<section class="wrap" aria-labelledby="qt">
+  <div class="parcours">
+    <h2 id="qt">Trouver mon parcours</h2>
+    <p class="sous">Trois questions pour obtenir un parcours de formation, avec des raccourcis vers les fiches et les ressources. Vous pouvez aussi <a href="#navigation">passer directement aux fiches et aux ressources</a>.</p>
+    <fieldset class="q"><legend>Mon niveau de maîtrise de l’IA</legend><div class="pills" id="q-lvl"></div></fieldset>
+    <fieldset class="q"><legend>Ma discipline</legend><div class="pills" id="q-mat"></div></fieldset>
+    <fieldset class="q"><legend>Ma façon de travailler</legend><div class="pills" id="q-mode"></div></fieldset>
+    <div class="q-actions"><button type="button" id="resetQ">Effacer mes réponses</button></div>
+    <div id="resultat" aria-live="polite"></div>
+  </div>
+</section>
+
+<nav class="filtres" id="navigation" aria-label="Filtrer les fiches">
+  <div class="wrap">
+    <div class="axes" id="axes"></div>
+    <div class="mats" id="mats" hidden></div>
+    <div class="mats" id="restypes" hidden></div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div class="outils-bar">
+    <span class="count" id="count" aria-live="polite"></span>
+    <span class="btns">
+      <button type="button" id="openAll">Tout ouvrir</button>
+      <button type="button" id="closeAll">Tout replier</button>
+      <button type="button" id="printBtn">Imprimer</button>
+    </span>
+  </div>
+  <div id="intro"></div>
+  <div id="liste"></div>
+  <footer>
+    Les renvois de page suivent la numérotation imprimée au pied du document. Les numéros de sections internes sautent plusieurs valeurs (3, 4, 8) : les fiches citent donc le titre de la section et la page. Les liens de l’onglet Ressources sont ceux du document d’accompagnement ; ils peuvent avoir changé depuis sa rédaction. Les déroulés détaillent les pistes du document ; les prompts sont des amorces à adapter à votre discipline et à votre niveau. Les parcours proposés par le questionnaire sont des suggestions.
+  </footer>
+</main>
+
+<script>
+var AXES = {
+  perso: {label:"Pratique personnelle"},
+  disc:  {label:"Par discipline"},
+  inter: {label:"Interdisciplinaire"},
+  eval:  {label:"Évaluation"},
+  res:   {label:"Ressources"}
+};
+var MATS = ["Lettres","Histoire","Géographie","EMC","Philosophie","Langues","Code","Sciences"];
+var NIV = {1:"Prise en main",2:"Autonomie",3:"Projet"};
+var INTRO = {
+  all:  "Les fiches sont classées en quatre parcours : pratique personnelle, discipline, interdisciplinaire et évaluation. L’onglet Ressources rassemble tous les liens du document. Le niveau indique l’effort de mise en œuvre : prise en main, autonomie ou projet.",
+  perso:"Parcours conseillé : P1, P2 et P3, puis les fiches au choix selon vos besoins du moment. Chacune se teste en moins de deux heures, sur une tâche réelle de votre semaine.",
+  disc: "Plusieurs scénarios par matière, du plus simple au plus ambitieux. Pour les élèves, privilégiez les outils sans création de compte et rappelez de ne pas saisir d’informations personnelles (p. 5).",
+  inter:"Des scénarios qui s’appuient sur plusieurs disciplines ou sur un projet commun. Ils réutilisent les gestes appris dans les deux premiers parcours.",
+  eval: "Comment évaluer les élèves à l’heure de l’IA : repérer ce que l’IA change dans vos évaluations, fixer les règles dans la consigne, évaluer la démarche autant que le résultat, faire justifier à l’oral. L’IA n’est qu’un support : ce sont les compétences des élèves qui sont évaluées.",
+  res:  "Tous les liens du document d’accompagnement, regroupés par usage, avec la page où ils apparaissent. La bibliographie raisonnée ne contient pas de liens dans le document : elle figure en fin de liste."
+};
+
+var DATA = [
+/* ---------- PRATIQUE PERSONNELLE ---------- */
+{id:"P1",a:"perso",t:"Ouvrir le dialogue avec un assistant IA",d:"30 min",n:1,
+ o:"Prendre l’habitude de demander, d’affiner et de comparer plusieurs outils sur une vraie tâche de travail.",
+ tools:["ChatGPT","Copilot","Gemini","Mistral","Claude","DuckAI (sans compte)"],
+ s:["Choisissez une tâche réelle : synthèse d’un texte, mail, compte rendu de réunion, comparaison d’offres.",
+    "Posez la même demande à deux outils, dont un utilisable sans compte.",
+    "Affinez en trois relances : forme du rendu (paragraphe, liste), ton, longueur.",
+    "Soumettez un PDF ou l’adresse d’un site et demandez un résumé, les idées clés, un classement de l’information.",
+    "Comparez les deux réponses : que retenir, que corriger, pourquoi. Variez les outils plutôt que d’en choisir un seul.",
+    "Facultatif : activez le panneau latéral de Firefox pour garder ces assistants sous la main."],
+ p:"Voici mes notes de réunion (ci-dessous). Rédige un compte rendu de dix lignes maximum, en paragraphes, avec les décisions clairement repérables. Ton neutre, destiné à mes collègues.",
+ v:"Évitez de coller des données personnelles (noms d’élèves, appréciations, coordonnées).",
+ r:[[6,"L’assistant quotidien"],[4,"Les outils pour les enseignants"]],see:["P2"]},
+
+{id:"P2",a:"perso",t:"Écrire un prompt qui marche : contexte, niveau, sources",d:"45 min",n:1,
+ o:"Obtenir des exercices, progressions, activités ou évaluations exploitables en contextualisant la demande.",
+ tools:["Un assistant au choix","Modèle ACTIF et banque de prompts (numEDU)"],
+ s:["Prenez un besoin réel de la semaine : un exercice, une activité, une évaluation.",
+    "Rédigez le prompt en précisant le système français, le niveau de classe, les compétences et savoirs visés, le format du rendu.",
+    "Joignez si possible un document de cadrage (extrait Eduscol) ou l’adresse d’un site en lien avec la demande.",
+    "Restructurez avec le modèle ACTIF, puis comparez avec un exemple de la banque de prompts.",
+    "Relancez deux ou trois fois : corriger, alléger, complexifier.",
+    "Conservez le prompt abouti dans un fichier personnel de « prompts qui marchent »."],
+ p:"Tu es professeur de [discipline] dans le système éducatif français. Classe de [niveau]. Compétence visée : [compétence]. En t’appuyant sur le document joint, propose trois exercices progressifs sur [notion], avec corrigé, présentés dans un tableau.",
+ v:"Le premier résultat est rarement le bon : relisez, corrigez et adaptez avant l’usage en classe.",
+ r:[[7,"Un assistant pour préparer mon travail"],[8,"Contextualiser le prompt"],[4,"Sitographie : modèle ACTIF, banque de prompts"]],see:["P1","P5"]},
+
+{id:"P3",a:"perso",t:"Un carnet NotebookLM pour exploiter ses sources",d:"1 h",n:2,
+ o:"Interroger un ensemble de sources (programmes, textes, articles) et en tirer des supports de cours.",
+ tools:["NotebookLM (simple compte Google)"],
+ s:["Créez un premier carnet de travail.",
+    "Ajoutez des sources de natures différentes : Google Doc, PDF, MP3, site web, vidéo YouTube.",
+    "Interrogez : résumés, classement de l’information, croisement de sources.",
+    "Exploitez : générez des exercices, une progression, une séquence interdisciplinaire.",
+    "Explorez le studio par paliers : niveau 1 (podcast audio, carte mentale, présentation, flashcards, infographie), niveau 2 (podcast vidéo, quiz, rapport), niveau 3 (tableau de données)."],
+ v:"Relisez chaque production du studio avant de la diffuser aux élèves.",
+ r:[[6,"NotebookLM"],[7,"Le studio, niveaux 2 et 3"]],see:["I3"]},
+
+{id:"P4",a:"perso",t:"Cartes mentales et schémas prêts à l’emploi",d:"45 min",n:1,
+ o:"Faire produire une carte mentale ou un schéma que l’on colle directement dans un outil de mise en forme.",
+ tools:["MyMarkMap (format Markdown)","Mermaid (schémas)"],
+ s:["Demandez une carte mentale en précisant le contexte, le thème, le nombre de niveaux hiérarchiques et le format Markdown pour MyMarkMap.",
+    "Copiez le code produit et collez-le dans MyMarkMap.",
+    "Recommencez à partir d’un site web ou d’un PDF.",
+    "Demandez un schéma (par exemple un schéma narratif) formaté pour Mermaid, puis collez-le dans Mermaid.",
+    "Restez dans le dialogue pour corriger au fil des essais."],
+ p:"Tu es professeur de [discipline]. Tu crées une carte mentale sur [thème]. Elle comporte quatre niveaux hiérarchiques et donne toujours des exemples précis. En vue d’une exploitation avec MyMarkMap, tu formates en Markdown.",
+ r:[[8,"Faire des cartes mentales et des schémas"]],see:["P8","C5"]},
+
+{id:"P5",a:"perso",t:"Différencier et remédier",d:"1 h",n:2,
+ o:"Produire plusieurs versions d’un même support pour répondre aux besoins de chaque élève.",
+ tools:["Un assistant au choix","TTS Tool, TTS Free ou TTS Maker (voix)"],
+ s:["Choisissez un support : dictée, exercice de sciences, progression d’acquisition de compétences.",
+    "Écrivez un prompt très précis demandant deux ou trois niveaux de difficulté, avec ce qui change d’un niveau à l’autre.",
+    "Dialoguez et affinez : le résultat parfait ne vient pas du premier coup.",
+    "Pour une dictée, générez la voix avec un service de synthèse vocale ; préférez un outil qui règle la vitesse.",
+    "Comparez les versions et gardez celles qui répondent à vos élèves."],
+ v:"Les versions gratuites des services vocaux sont limitées (souvent 1000 caractères ou peu de voix) et leurs conditions changent vite.",
+ r:[[9,"Différencier, remédier"]],see:["L1","S1"]},
+
+{id:"P6",a:"perso",t:"Quiz : quatre formats, une demande de départ",d:"1 h",n:2,
+ o:"Générer rapidement un QCM et le publier dans le format qui convient : papier, Microsoft Forms, Google Forms ou QCMCam.",
+ tools:["Microsoft Forms","Google Forms + Form Builder for Google Sheets","QCMCam"],
+ s:["Demandez le QCM en précisant le nombre de questions, le nombre de propositions, une présentation en tableau, et la source (IA, site web ou document joint).",
+    "Imprimé ou copié-collé : collez le tableau dans un traitement de texte.",
+    "Microsoft Forms : demandez la structure Titre, question, réponses, bonnes réponses à la fin ; passez par Word, puis importez.",
+    "Google Forms : collez le tableau dans Google Sheets, ajoutez une colonne Points, indiquez les colonnes à Form Builder et générez le formulaire.",
+    "QCMCam : demandez à l’IA de formater dans le fichier .txt attendu, avec un modèle de ligne à imiter.",
+    "Dans tous les cas, vérifiez chaque question et chaque bonne réponse."],
+ p:"Génère un QCM de 5 questions sur [sujet], pour des élèves de [niveau]. 4 propositions de réponse à chaque fois. Présente le tout dans un tableau : question, A, B, C, D, bonne réponse.",
+ v:"Plickers n’est pas compatible RGPD (la caméra peut voir les visages) ; QCMCam en est l’alternative proposée.",
+ r:[[10,"Quiz : QCM imprimé et Microsoft Forms"],[11,"Google Forms et QCMCam"]],see:["I7"]},
+
+{id:"P7",a:"perso",t:"Générer des images avec le modèle IMAGES",d:"45 min",n:1,
+ o:"Comprendre comment prompter pour obtenir le résultat visuel voulu, en acceptant des essais successifs.",
+ tools:["ChatGPT, Gemini, Mistral, Duck AI","Craiyon","Instances Stable Diffusion","Perchance"],
+ s:["Testez au moins deux outils parmi ceux listés.",
+    "Rédigez le prompt avec IMAGES : Intention (contexte, objectif), Motif (description claire), Ambiance, Grain (niveau de précision), Esthétique (disposition, cadrage), Style (genre artistique).",
+    "Affinez en trois itérations et notez ce qui change à chaque fois.",
+    "Comparez les résultats des outils et redéfinissez votre besoin en fonction de leur comportement."],
+ v:"Sans compte payant, le résultat peut décevoir et les limites journalières varient : l’intérêt est la démarche, pas l’image finale.",
+ r:[[7,"Générer des images (modèle IMAGES)"],[4,"L’image : outils"],[5,"Suite des outils d’image"]],see:["L2"]},
+
+{id:"P8",a:"perso",t:"Créer un mini-chatbot à partir d’une carte mentale",d:"1 h 30",n:3,
+ o:"Structurer une leçon, une méthodologie ou un tuteur dans une carte mentale, puis l’interroger avec une IA.",
+ tools:["Freeplane ou Framindmap","Un assistant au choix"],
+ s:["Construisez la carte dans Freeplane ou Framindmap : une leçon, une méthodologie ou un « tuteur ».",
+    "Exportez-la au format Markdown (fichier .md).",
+    "Donnez le fichier à une IA, puis interrogez-la sur son contenu.",
+    "Testez cinq questions : où la hiérarchie de l’information aide-t-elle, où limite-t-elle ?",
+    "Pour les élèves : ouvrez le fichier .md et copiez son code directement dans le prompt."],
+ r:[[9,"Une carte mentale pour créer une interaction contextuelle"]],see:["P4","I1"]},
+
+{id:"P9",a:"perso",t:"Cartographier : un premier jeu de données dans uMap ou Magrit",d:"1 h",n:2,
+ o:"Transformer une thématique en carte : demander un tableau à l’IA, l’importer, le vérifier.",
+ tools:["uMap (storymap)","Magrit","Khartis"],
+ s:["Choisissez un thème : sortie, voyage, jeu de piste, sujet de cours.",
+    "Demandez un tableau aux colonnes name, description, latitude, longitude.",
+    "Enregistrez-le en .csv.",
+    "Importez-le dans uMap (voir le tutoriel du document) ou visualisez-le dans Magrit (tutoriels vidéo). Khartis est comparable.",
+    "Vérifiez lieu par lieu les coordonnées et les descriptions."],
+ v:"Les coordonnées et descriptions générées peuvent être fausses : contrôlez avant toute publication.",
+ r:[[11,"Cartographier : storymap avec uMap"],[12,"Magrit"]],see:["G1","G2"]},
+
+{id:"P10",a:"perso",t:"Se situer et se former",d:"1 h",n:1,
+ o:"Mesurer où l’on en est et choisir ses prochaines lectures et formations.",
+ tools:["Prax-IA (positionnement)","Guides institutionnels","Veille"],
+ s:["Faites le parcours de positionnement Prax-IA de Jeff Van de Poël.",
+    "Parcourez un guide au choix : cadre d’usage (juin 2025), brochure du Ministère, référentiel de compétences en IA de l’UNESCO pour les enseignants, fiches CNIL.",
+    "Choisissez une lecture dans la bibliographie raisonnée.",
+    "Repérez une veille régulière : « Une IA par jour » ou le prompt du mois chez Magnard.",
+    "Notez trois usages à tester ce mois-ci."],
+ r:[[17,"Évaluer à l’ère de l’IA : Prax-IA"],[3,"Bibliographie raisonnée et guides"],[4,"Sitographie très raisonnée"]],see:["I6"]},
+
+/* ---------- LETTRES ---------- */
+{id:"L1",a:"disc",m:"Lettres",t:"Dictées différenciées",d:"45 min de préparation",n:2,
+ o:"Produire, à partir d’un même texte source, des dictées de difficultés graduées avec leur audio.",
+ tools:["Un assistant au choix","Service de synthèse vocale"],
+ s:["Choisissez le texte source et les difficultés à travailler (orthographe grammaticale, lexicale…).",
+    "Demandez trois versions accompagnées d’une grille de difficultés explicite.",
+    "Relisez : accords, mots pièges, cohérence entre versions.",
+    "Générez l’audio avec un service vocal à vitesse réglable.",
+    "Attribuez les versions selon les besoins observés."],
+ p:"À partir du texte ci-dessous, propose trois dictées de difficulté croissante pour une classe de [niveau]. Pour chacune, indique dans un tableau les difficultés ciblées (orthographe grammaticale, lexicale…).",
+ r:[[13,"Lettres / LV : dictées différenciées"],[9,"Services TTS"]],see:["P5"]},
+
+{id:"L2",a:"disc",m:"Lettres",t:"Du texte à l’image : comparer les interprétations",d:"1 séance",n:2,
+ o:"Faire écrire un prompt qui prouve la compréhension d’un texte, puis comparer les images obtenues.",
+ tools:["Craiyon ou instance Stable Diffusion (sans compte)","Modèle IMAGES"],
+ s:["Lecture d’un poème ou d’un extrait de roman : les élèves définissent l’univers (lieux, atmosphère, personnages).",
+    "Chaque groupe rédige son prompt avec IMAGES.",
+    "Génération des images avec un outil sans compte.",
+    "Comparaison des images issues d’un même texte : expliciter les écarts (prompt utilisé, choix esthétiques, interprétation du texte).",
+    "Prolongement : écrire la carte postale correspondante en respectant registre de langue et contraintes d’écriture."],
+ v:"Élèves : outils sans compte, aucune information personnelle dans les prompts.",
+ r:[[13,"Meilleurs souvenirs de…"],[14,"Générer une image à partir d’un poème"],[7,"Modèle IMAGES"]],see:["P7"]},
+
+{id:"L3",a:"disc",m:"Lettres",t:"Pastiche « à la manière de »",d:"1 h",n:2,
+ o:"Écrire un pastiche, puis le confronter à celui de l’IA pour mesurer ce qui fait un style.",
+ tools:["Un assistant au choix"],
+ s:["Les élèves rédigent un pastiche d’un auteur avec une contrainte stylistique.",
+    "Ils demandent à l’IA d’analyser leur texte.",
+    "Ils lui demandent de faire le même exercice.",
+    "Comparaison des productions : lexique, syntaxe, rythme.",
+    "Bilan : ce que l’IA imite bien, ce qu’elle imite mal."],
+ r:[[14,"Écrire un texte « à la manière de »"]]},
+
+{id:"L4",a:"disc",m:"Lettres",t:"L’IA relectrice et le changement de registre",d:"1 séance",n:2,
+ o:"Développer l’esprit critique face à une correction automatisée.",
+ tools:["Un assistant au choix"],
+ s:["Soumettez à l’IA une production d’élève, sans nom, pour un retour stylistique.",
+    "Affichez ses remarques : la classe les trie entre pertinentes et à rejeter, en justifiant.",
+    "Variante : faites réécrire un même passage en registre soutenu puis familier ; les élèves jugent la pertinence et justifient leurs corrections.",
+    "Débat de clôture sur les limites de la correction automatisée."],
+ v:"Retirez nom et données personnelles avant de soumettre un texte.",
+ r:[[14,"Changement de registre ; L’IA relectrice"]]},
+
+/* ---------- HISTOIRE ---------- */
+{id:"H1",a:"disc",m:"Histoire",t:"Réaliser une uchronie",d:"2 séances",n:2,
+ o:"Réfléchir seul(e) à un point de divergence, puis affiner et développer ses conséquences avec l’IA.",
+ tools:["Un assistant au choix"],
+ s:["Chaque élève choisit et justifie seul(e) un point de divergence.",
+    "Il l’affine avec l’IA (plausibilité, contexte).",
+    "Construction des conséquences par thèmes : économie, politique, société…",
+    "Présentation : la classe discute la plausibilité des enchaînements.",
+    "Pour s’inspirer : Raphaël Doan, Si Rome n’avait pas chuté (bibliographie raisonnée)."],
+ r:[[14,"Histoire : réaliser une uchronie"],[3,"Bibliographie raisonnée"]]},
+
+{id:"H2",a:"disc",m:"Histoire",t:"Analyse de document : élève, IA, comparaison",d:"1 séance",n:2,
+ o:"Comparer analyse humaine et analyse générée, puis comparer deux prompts.",
+ tools:["Un assistant au choix"],
+ s:["Les élèves analysent un document.",
+    "Demandez la même analyse à l’IA avec deux prompts différents.",
+    "Comparez la production humaine et celles de l’IA.",
+    "Analysez les différences entre les deux prompts.",
+    "Bilan : erreurs, omissions, apports."],
+ r:[[14,"Aide à l’analyse de document"]],see:["P2"]},
+
+{id:"H3",a:"disc",m:"Histoire",t:"Chasse aux anachronismes",d:"30 à 45 min",n:1,
+ o:"Repérer et corriger des erreurs dans un récit historique, sources de cours en main.",
+ tools:["Un assistant au choix"],
+ s:["Demandez à l’IA un court récit historique éventuellement truffé d’erreurs volontaires.",
+    "Les élèves repèrent et corrigent avec leurs sources de cours.",
+    "Mise en commun : types d’erreurs (dates, vocabulaire, anachronismes).",
+    "Option : les élèves écrivent eux-mêmes le prompt du récit piégé."],
+ p:"Écris un récit de 15 lignes sur [période], pour des élèves de [niveau]. Glisse six erreurs ou anachronismes sans les signaler. Ajoute, après une ligne de séparation, la liste des erreurs avec leur correction.",
+ v:"L’IA peut aussi glisser des erreurs involontaires : vérifiez le récit avant de le distribuer.",
+ r:[[15,"Chasse aux anachronismes"]]},
+
+{id:"H4",a:"disc",m:"Histoire",t:"Congrès ou procès historique avec « jokers IA »",d:"2 séances",n:3,
+ o:"Faire débattre des élèves-personnages, avec un nombre limité d’appels à l’IA pour trouver des arguments.",
+ tools:["Un assistant au choix"],
+ s:["Choisissez l’événement (Congrès de Vienne, procès historique) et répartissez les rôles.",
+    "Préparez plusieurs personnages IA défendant des points de vue opposés : le prompt est à soigner.",
+    "Limitez les jokers (par exemple un nombre d’appels par élève).",
+    "Débat : les élèves mobilisent les arguments obtenus.",
+    "Confrontation aux faits avec les sources du cours."],
+ r:[[15,"Simuler un débat / congrès historique"]],see:["E4"]},
+
+/* ---------- GEOGRAPHIE ---------- */
+{id:"G1",a:"disc",m:"Géographie",t:"Storymap uMap à compléter et critiquer",d:"2 séances",n:2,
+ o:"Partir d’un jeu de données généré par l’IA pour construire une storymap que les élèves corrigent.",
+ tools:["uMap"],
+ s:["Choisissez une thématique.",
+    "Demandez un tableau name, description, latitude, longitude ; enregistrez en .csv.",
+    "Importez dans uMap (tutoriel du document) et organisez la narration.",
+    "Les élèves vérifient, critiquent et complètent lieux et descriptions.",
+    "Variante : comparez avec un jeu produit par une autre IA ou par la classe."],
+ r:[[15,"Géographie : storymaps à compléter"],[11,"Storymap avec uMap"],[14,"Tableau de données géolocalisées"]],see:["P9"]},
+
+{id:"G2",a:"disc",m:"Géographie",t:"Couches de données dans Magrit",d:"2 séances",n:3,
+ o:"Classer des informations avec l’IA pour produire un fichier csv, puis le cartographier.",
+ tools:["Magrit","Khartis"],
+ s:["Constituez un dossier documentaire.",
+    "L’élève guide et cherche les catégories ; l’IA aide au classement et à la création du csv.",
+    "Visualisez dans Magrit en suivant les tutoriels vidéo.",
+    "Analysez : quelles catégories, quelles limites de la carte ?"],
+ r:[[12,"Magrit"],[15,"Rassembler des données et générer des couches"]]},
+
+{id:"G3",a:"disc",m:"Géographie",t:"Une thématique d’actualité : du jeu de données à la carte",d:"2 séances",n:3,
+ o:"Rechercher des ressources, construire un jeu de données statistiques, puis le géolocaliser.",
+ tools:["Perplexity sans compte","Magrit ou uMap"],
+ s:["Choisissez la thématique : sommet international et positions des États, zones de conflit, impact climatique.",
+    "Les élèves recherchent des ressources et évaluent l’usage qu’ils en font.",
+    "Construction du jeu de données avec l’IA, y compris données statistiques à géolocaliser.",
+    "Cartographie dans Magrit ou uMap.",
+    "Contrôle des chiffres à la source."],
+ v:"Un chiffre généré sans source reste à vérifier.",
+ r:[[12,"Magrit : analyse d’une thématique"],[15,"Données statistiques"],[13,"Recherche avec Perplexity"]]},
+
+{id:"G4",a:"disc",m:"Géographie",t:"Un croquis tracé, puis confronté à l’IA",d:"1 séance",n:2,
+ o:"Partir du tracé des élèves, puis faire réagir une IA sur le même espace pour nourrir la discussion critique.",
+ tools:["Un assistant au choix"],
+ s:["Les élèves tracent ou commencent à tracer un croquis ou un plan d’un espace étudié.",
+    "Demandez à l’IA de proposer, sur ce même espace, un parcours, un jeu de piste ou une analyse.",
+    "Comparez la proposition de l’IA avec le croquis des élèves : légende, échelle, pertinence du tracé.",
+    "Les élèves exploitent ce qui est utile et corrigent ce qui ne convient pas.",
+    "Bilan : ce qu’un croquis dit qu’une IA ne voit pas (le terrain, le choix de ce qui compte)."],
+ v:"L’IA ne voit pas le terrain : elle propose à partir de ce que vous lui décrivez, pas d’une observation directe de l’espace.",
+ r:[[15,"Tracer un croquis, un plan ; regard critique sur la réponse de l’IA"]],see:["G1","G3"]},
+
+/* ---------- EMC ---------- */
+{id:"E1",a:"disc",m:"EMC",t:"Fabriquer une fausse information pour la déconstruire",d:"2 séances",n:3,
+ o:"Comprendre les mécanismes de la désinformation en en produisant un exemple fictif.",
+ tools:["Outils texte et image sans compte","Hedra (vidéo, gratuit mais long)"],
+ s:["Recherche préalable sur les schémas narratifs des fausses informations.",
+    "Chaque groupe génère une fausse information (texte, images, éventuellement vidéo) sur un sujet fictif.",
+    "Échange entre groupes : repérer les indices.",
+    "Déconstruction des mécanismes et liste de réflexes de vérification.",
+    "Discussion : les détecteurs d’IA ne sont pas institutionnels et produisent des faux positifs."],
+ r:[[15,"EMC : créer une fake news"],[5,"Vidéo et détecteurs d’IA"]]},
+
+{id:"E2",a:"disc",m:"EMC",t:"Justice prédictive : tester les biais avec Teachable Machine",d:"2 séances",n:3,
+ o:"Voir concrètement comment un modèle apprend, et où naissent les biais.",
+ tools:["Teachable Machine"],
+ s:["Partez de la séquence EMC « Justice prédictive, éthique et IA ».",
+    "Suivez l’étape 2 de l’exemple indiqué dans le document pour entraîner et tester un modèle.",
+    "Observez les erreurs et cherchez l’origine des biais.",
+    "Discussion : que se passe-t-il si un tel modèle aide une décision de justice ?",
+    "Lien avec le danger de déléguer notre indépendance de pensée."],
+ r:[[15,"Travailler sur la justice prédictive"],[13,"Séquence EMC Justice prédictive"],[12,"Limites de l’outil"]]},
+
+{id:"E3",a:"disc",m:"EMC",t:"Rédiger une charte d’usage de l’IA",d:"2 séances",n:2,
+ o:"Faire construire par la classe ses propres règles d’usage de l’IA, après un débat argumenté.",
+ tools:["Aucun outil requis"],
+ s:["Débat argumenté sur les enjeux : biais, désinformation, impact environnemental, droit d’auteur.",
+    "Chaque groupe propose des règles.",
+    "Mise en commun et rédaction de la charte de la classe ou de l’établissement.",
+    "Prévoyez un moment de révision de la charte."],
+ r:[[15,"Rédiger une charte d’usage de l’IA"],[3,"Différents niveaux d’usage de l’IA"]],see:["I6"]},
+
+{id:"E4",a:"disc",m:"EMC",t:"Procès fictif de l’IA",d:"2 séances",n:2,
+ o:"Défendre ou accuser l’usage de l’IA générative sur un enjeu précis.",
+ tools:["Sources documentaires","Assistant en option"],
+ s:["Choisissez un enjeu : données personnelles, plagiat, emploi…",
+    "Répartissez accusation, défense et jury.",
+    "Préparation avec des sources ; l’IA peut servir à tester ses arguments.",
+    "Plaidoiries et verdict argumenté.",
+    "Débriefing : arguments solides et arguments fragiles."],
+ r:[[15,"Procès fictif de l’IA"]],see:["H4"]},
+
+{id:"E5",a:"disc",m:"EMC",t:"Séance de découverte de l’IA pour les élèves",d:"1 séance",n:2,
+ o:"Faire comprendre ce qu’est l’IA à travers quatre angles : technique, sociétal, moral, cognitif.",
+ tools:["Tokeniser (démonstration)","DuckDuckGo AI Chat ou Perplexity, sans compte"],
+ s:["Démonstration du tokeniser, toujours très intéressante.",
+    "Atelier : un même prompt dans deux outils sans compte ; comparer, relever les erreurs.",
+    "Discussion sur le rapport au web et aux réseaux sociaux (sociétal).",
+    "Discussion sur l’emprise psychologique et politique (moral).",
+    "Discussion sur l’économie de l’attention et le capitalisme de surveillance (cognitif)."],
+ v:"Rappelez de ne saisir aucune information personnelle.",
+ r:[[13,"Sensibiliser les élèves"],[5,"Outils pour et avec les élèves"]]},
+
+/* ---------- PHILOSOPHIE ---------- */
+{id:"Ph1",a:"disc",m:"Philosophie",t:"Carte mentale croisée d’un philosophe ou d’un concept",d:"3 à 4 séances",n:3,
+ o:"Construire une carte, la faire tester par un autre groupe, l’améliorer et défendre ses choix.",
+ tools:["MyMarkMap","Fichiers .md","Un assistant au choix"],
+ s:["Élaboration d’une carte mentale sur un philosophe ou un concept, à partir de textes et avec l’aide d’un agent conversationnel.",
+    "Test croisé : chaque groupe fait tester sa carte par un autre groupe (échange de fichiers .md soumis à une IA pour analyse).",
+    "Amélioration de la carte à partir du retour reçu.",
+    "Soutenance orale : chaque groupe présente sa carte finale et justifie ses choix face aux critiques, en distinguant ce qui vient de l’IA de ce qui vient de sa propre analyse."],
+ r:[[16,"Philosophie : travail de groupe"],[8,"Cartes mentales"]],see:["P4"]},
+
+{id:"Ph2",a:"disc",m:"Philosophie",t:"Le philosophe mystère",d:"1 séance",n:2,
+ o:"Vérifier ce que transmet une carte mentale : l’IA doit incarner un philosophe que l’on cherche à deviner.",
+ tools:["Freeplane ou Framindmap","Fichiers .md","Un assistant au choix"],
+ s:["Chaque groupe construit une carte sur un philosophe, sans son nom, et l’exporte en .md.",
+    "Échange des fichiers entre groupes, sans les ouvrir.",
+    "Le groupe récepteur copie le contenu dans le prompt d’une IA chargée de jouer le philosophe sans le nommer.",
+    "Interrogation pour deviner de qui il s’agit.",
+    "Débriefing : qu’est-ce que la carte a fait passer, qu’a-t-elle manqué ?"],
+ r:[[14,"Interview d’un personnage"],[9,"Carte mentale et fichier Markdown"]],see:["I1"]},
+
+{id:"Ph3",a:"disc",m:"Philosophie",t:"Critiquer un plan de dissertation généré par l’IA",d:"1 séance",n:2,
+ o:"Confronter son propre plan à celui de l’IA, à l’aune des attentes de l’épreuve.",
+ tools:["Un assistant au choix"],
+ s:["Chaque élève rédige d’abord sa problématique et son plan.",
+    "Demandez à l’IA un plan sur le même sujet.",
+    "Critiquez ce plan à l’aune des attentes de l’épreuve.",
+    "Comparez avec le vôtre : que garder, que rejeter, pourquoi ?",
+    "Justifiez à l’oral ce qui vient de l’IA et ce qui vient de vous."],
+ v:"Faire d’abord réfléchir seul(e) préserve la friction intellectuelle que l’UNESCO signale comme un risque.",
+ r:[[17,"Pour l’élève : assistant méthodologique"],[3,"UNESCO : perte de friction intellectuelle"]]},
+
+{id:"Ph4",a:"disc",m:"Philosophie",t:"Débat entre deux personnages IA aux positions opposées",d:"1 à 2 séances",n:3,
+ o:"Confronter des arguments produits par l’IA aux textes de référence. Adaptation de la simulation de débat proposée en Histoire.",
+ tools:["Un assistant au choix","Textes du cours"],
+ s:["Choisissez une question (par exemple : une machine peut-elle penser ?).",
+    "Concevez avec soin le prompt de deux personnages IA défendant des thèses opposées, avec leurs sources textuelles.",
+    "Les élèves relèvent les arguments de chaque personnage.",
+    "Confrontation aux textes de référence : fidélité, caricature, invention.",
+    "Rédaction d’une réponse personnelle."],
+ v:"L’IA peut prêter à un auteur des propos qu’il n’a pas tenus : vérifiez aux textes.",
+ r:[[15,"Simuler un débat : jokers IA"],[5,"Tendance des modèles à halluciner"]],see:["H4"]},
+
+/* ---------- LANGUES ---------- */
+{id:"La1",a:"disc",m:"Langues",t:"Dialoguer avec un personnage",d:"1 séance",n:1,
+ o:"Converser avec un personnage dont on a défini le niveau de langue et le champ lexical.",
+ tools:["DuckDuckGo AI Chat ou Perplexity, sans compte"],
+ s:["Définissez le personnage, son niveau de langue et son champ lexical.",
+    "Les élèves dialoguent avec lui.",
+    "Ils relèvent les mots nouveaux et les écarts avec le niveau demandé.",
+    "Ils reformulent leurs échanges à l’écrit."],
+ v:"Modèles basiques, sans mémoire des échanges, avec tendance à halluciner : suffisant en initiation.",
+ r:[[16,"Langues : dialoguer avec un personnage"],[5,"Modèles pour les élèves"]]},
+
+{id:"La2",a:"disc",m:"Langues",t:"Simulation d’oral d’examen",d:"1 séance",n:2,
+ o:"S’entraîner à l’oral avec une IA examinatrice et une grille d’auto-évaluation.",
+ tools:["Un assistant au choix"],
+ s:["Paramétrez l’IA : rôle d’examinateur, niveau, questions types.",
+    "L’élève s’entraîne sur un sujet.",
+    "Il s’auto-évalue avec la grille.",
+    "Il reprend l’exercice après correction."],
+ r:[[16,"Simulation d’oral d’examen"]]},
+
+{id:"La3",a:"disc",m:"Langues",t:"Traduction comparée",d:"1 séance",n:2,
+ o:"Analyser nuances, contresens et choix stylistiques en confrontant traduction IA et traduction de référence.",
+ tools:["Un assistant au choix"],
+ s:["Choisissez un passage court et sa traduction de référence.",
+    "Obtenez la traduction de l’IA.",
+    "Les élèves comparent : nuances, contresens, choix stylistiques.",
+    "Ils proposent leur version et la justifient."],
+ r:[[16,"Traduction comparée"]]},
+
+{id:"La4",a:"disc",m:"Langues",t:"Le vocabulaire par l’image, et TextFx en anglais",d:"1 séance",n:1,
+ o:"Faire du prompt d’image un exercice lexical ; retravailler mots et phrases avec TextFx.",
+ tools:["Craiyon ou Stable Diffusion","TextFx de Google"],
+ s:["Listez les mots à travailler.",
+    "Le prompt d’image devient l’exercice : décrire précisément une scène avec ce vocabulaire.",
+    "Comparez les images et corrigez les mots imprécis.",
+    "En anglais : utilisez TextFx et ses dix outils (allitérations, synonymes, travail conceptuel…), notamment pour la poésie ou le slam."],
+ r:[[16,"Travailler le vocabulaire ; TextFx"],[7,"Modèle IMAGES"]]},
+
+/* ---------- CODE ---------- */
+{id:"C1",a:"disc",m:"Code",t:"Comprendre, adapter, améliorer du code généré",d:"1 à 2 séances",n:2,
+ o:"Deux voies d’amélioration : intervenir dans le code, ou mieux prompter.",
+ tools:["Scratch ou Python","Un assistant au choix","Astuce : assistant de prompts pour le vibe-coding (F. Jourde)"],
+ s:["Faites générer un petit jeu ou une application.",
+    "Les élèves lisent le code et expliquent chaque partie.",
+    "Amélioration en intervenant directement dans le code.",
+    "Amélioration en relançant l’IA avec un meilleur prompt, en vous inspirant si besoin de l’assistant de prompts de F. Jourde.",
+    "Bilan : ce que chaque voie exige (comprendre, prompter)."],
+ r:[[12,"Le vibe-coding : coder, déboguer ; assistant de prompts"],[16,"Code : travailler du code généré"]]},
+
+{id:"C2",a:"disc",m:"Code",t:"Débogage assisté",d:"1 séance",n:2,
+ o:"Apprendre à poser les bonnes questions à l’IA plutôt qu’à copier la solution.",
+ tools:["Scratch ou Python","Un assistant au choix"],
+ s:["Proposez un code volontairement buggué.",
+    "Les élèves formulent des questions à l’IA, sans demander la correction complète.",
+    "On évalue la qualité de leurs questions.",
+    "Correction et tests."],
+ r:[[16,"Débuggage assisté"]]},
+
+{id:"C3",a:"disc",m:"Code",t:"Jeu de données fictif pour créer des exercices",d:"30 min de préparation",n:1,
+ o:"Obtenir des données adaptées au niveau pour travailler tris, boucles ou structures de données.",
+ tools:["Un assistant au choix"],
+ s:["Définissez la notion visée et le niveau de la classe.",
+    "Demandez un jeu de données fictif adapté.",
+    "Vérifiez la cohérence des données.",
+    "Rédigez ou faites générer les exercices associés."],
+ r:[[16,"Générer un jeu de données fictif"]]},
+
+{id:"C4",a:"disc",m:"Code",t:"Documenter son code avec l’IA",d:"1 séance",n:2,
+ o:"Faire générer commentaires ou documentation, puis en vérifier l’exactitude.",
+ tools:["Un assistant au choix"],
+ s:["Les élèves produisent un programme.",
+    "Ils demandent commentaires et documentation.",
+    "Ils vérifient ligne à ligne que la documentation décrit bien ce que fait le code.",
+    "Ils corrigent les écarts."],
+ r:[[16,"Documenter son code avec l’IA"]]},
+
+{id:"C5",a:"disc",m:"Code",t:"Initiation par les cartes et schémas",d:"1 séance",n:1,
+ o:"Comprendre la structuration de l’information en corrigeant du code de mise en forme, avant de coder.",
+ tools:["MyMarkMap","Mermaid"],
+ s:["Générez une carte mentale ou un schéma avec l’IA.",
+    "Faites-le corriger ou enrichir directement dans MyMarkMap ou Mermaid.",
+    "Les élèves expliquent comment l’information est organisée (niveaux, liens).",
+    "Passage possible à Scratch ou Python."],
+ v:"Ce format n’est pas du code au sens strict : c’est une première marche.",
+ r:[[12,"Initiation pour comprendre la structuration de l’information"],[8,"Cartes mentales et schémas"]],see:["P4"]},
+
+/* ---------- SCIENCES ---------- */
+{id:"S1",a:"disc",m:"Sciences",t:"Exercices variés : remédier, granulariser, différencier",d:"45 min de préparation",n:1,
+ o:"Obtenir des séries d’exercices à plusieurs niveaux, découpées en étapes plus ou moins fines.",
+ tools:["Un assistant au choix"],
+ s:["Choisissez la notion et les obstacles fréquents.",
+    "Demandez une série à trois niveaux, avec des étapes plus fines pour le niveau de remédiation.",
+    "Vérifiez les corrigés.",
+    "Affectez les séries selon les besoins."],
+ r:[[16,"Sciences : produire des exercices variés"],[9,"Différencier, remédier"]],see:["P5"]},
+
+{id:"S2",a:"disc",m:"Sciences",t:"Résolution de problèmes : plusieurs méthodes",d:"1 séance",n:2,
+ o:"Comparer des méthodes de résolution, puis concevoir soi-même un problème similaire.",
+ tools:["Un assistant au choix"],
+ s:["Les élèves soumettent un problème à l’IA.",
+    "Ils demandent plusieurs méthodes de résolution possibles.",
+    "Ils commentent chaque méthode.",
+    "Ils conçoivent un problème similaire."],
+ r:[[17,"Résolution de problèmes"]]},
+
+{id:"S3",a:"disc",m:"Sciences",t:"Protocole virtuel de laboratoire (PC / SVT)",d:"1 séance",n:2,
+ o:"Faire construire un protocole et interpréter des données simulées, avant ou après une expérience réelle.",
+ tools:["Un assistant au choix"],
+ s:["Demandez le protocole, puis les données, puis des questions d’interprétation, dans cet ordre.",
+    "Les élèves critiquent le protocole (variables, témoin).",
+    "Ils répondent aux questions d’interprétation.",
+    "Comparaison avec une expérience réelle.",
+    "Pour la génétique mendélienne, voir l’exemple d’application en SVT lié dans le document."],
+ p:"Simule un environnement virtuel de laboratoire pour étudier l’effet de la chaleur sur la croissance du blob. Présente d’abord le protocole, puis des données, puis pose des questions sur leur interprétation.",
+ v:"Précisez aux élèves que les données sont simulées, et non mesurées.",
+ r:[[17,"PC / SVT : construire un protocole"]]},
+
+{id:"S4",a:"disc",m:"Sciences",t:"Mathématiques : vérification croisée des calculs",d:"1 séance",n:2,
+ o:"Identifier les erreurs de raisonnement de l’IA en la confrontant à un outil de calcul formel.",
+ tools:["ChatGPT, Perplexity","Wolfram Alpha"],
+ s:["Faites générer des équations et leur résolution pas à pas.",
+    "Comparez les présentations produites par deux outils.",
+    "Vérifiez avec Wolfram Alpha.",
+    "Repérez les erreurs de raisonnement.",
+    "Option : créer des exercices ou un tuteur virtuel."],
+ r:[[17,"Vérification croisée des calculs"],[16,"Mathématiques : équations pas à pas"]]},
+
+{id:"S5",a:"disc",m:"Sciences",t:"Analyse critique de graphiques générés par IA",d:"1 séance",n:2,
+ o:"Évaluer la pertinence d’un graphique : échelle, type, lisibilité.",
+ tools:["Un assistant au choix"],
+ s:["Fournissez un jeu de données et demandez une visualisation.",
+    "Évaluez : échelle, choix du type de graphique, lisibilité.",
+    "Demandez une version corrigée et comparez.",
+    "Dégagez ensemble des règles de bonne lecture."],
+ r:[[17,"Analyse critique de graphiques générés par IA"]],see:["G3"]},
+
+{id:"S6",a:"disc",m:"Sciences",t:"Décomposer une démonstration ou un protocole",d:"30 min",n:1,
+ o:"Mieux comprendre une démonstration en la faisant découper par étapes.",
+ tools:["Un assistant au choix"],
+ s:["Choisissez une démonstration ou un protocole du cours.",
+    "Demandez sa décomposition en étapes numérotées, avec la justification de chacune.",
+    "Chaque élève repère l’étape qu’il ne comprend pas et pose une question ciblée.",
+    "Il reformule avec ses propres mots."],
+ r:[[16,"Former les élèves à décomposer"]]},
+
+/* ---------- INTERDISCIPLINAIRE ---------- */
+{id:"I1",a:"inter",t:"Tournoi du personnage mystère",d:"2 à 3 séances",n:2,
+ dis:["Lettres","Histoire","Philosophie","Langues","Sciences"],
+ o:"Chaque discipline fournit une figure : un auteur, une personnalité historique, un philosophe, un scientifique, un monument ou un objet.",
+ tools:["Freeplane ou Framindmap","Fichiers .md","Un assistant au choix"],
+ s:["Chaque discipline choisit sa catégorie de figures.",
+    "Les groupes construisent une carte mentale sans le nom et l’exportent en .md.",
+    "Échange des fichiers sans les ouvrir.",
+    "Interrogation de l’IA incarnant la figure, jusqu’à ce qu’on la devine.",
+    "Bilan croisé : qu’est-ce qui rend une figure identifiable, et que perd-on en la résumant à une carte ?"],
+ r:[[14,"Interview d’un personnage de fiction et d’un personnage d’histoire"],[9,"Carte mentale et Markdown"]],see:["Ph2","P8"]},
+
+{id:"I2",a:"inter",t:"Récit, lieux, carte",d:"3 séances",n:3,
+ dis:["Lettres","Histoire","Géographie"],
+ o:"Écrire le récit d’une œuvre ou d’une vie, situer ses lieux, et produire la carte correspondante.",
+ tools:["uMap","Magrit ou Khartis"],
+ s:["Choisissez une œuvre ou une biographie.",
+    "Les élèves rédigent le récit et listent les lieux importants.",
+    "L’IA génère une couche géolocalisée (csv).",
+    "Intégration dans uMap, Magrit ou Khartis, avec vérification des lieux.",
+    "Storymap commentée : chaque discipline évalue sa part."],
+ r:[[13,"Étude impliquant une carte"],[11,"Storymap avec uMap"],[12,"Magrit"]],see:["G1","P9"]},
+
+{id:"I3",a:"inter",t:"Une séquence interdisciplinaire construite avec NotebookLM",d:"2 h de préparation",n:3,
+ dis:["Toutes disciplines"],
+ o:"Croiser les sources de plusieurs disciplines pour concevoir une séquence commune.",
+ tools:["NotebookLM"],
+ s:["Rassemblez dans un carnet les sources de chaque discipline (programmes, textes, documents).",
+    "Interrogez pour repérer les points de rencontre : croisement de sources.",
+    "Faites générer une progression ou une séquence interdisciplinaire.",
+    "Produisez les supports : carte mentale, quiz, présentation, flashcards.",
+    "Relecture en équipe avant usage."],
+ r:[[6,"NotebookLM : exploiter, séquences interdisciplinaires"],[7,"Studio"]],see:["P3"]},
+
+{id:"I4",a:"inter",t:"Un peuple imaginé",d:"3 séances",n:2,
+ dis:["Langues","Histoire-Géographie","Arts"],
+ o:"Imaginer un peuple, l’illustrer par des images générées, et le présenter dans la langue étudiée.",
+ tools:["Craiyon ou Stable Diffusion","Skybox AI + H5P (option)","Montage vidéo"],
+ s:["Définissez le peuple : géographie, coutumes, religion, pratiques, mode de vie.",
+    "Générez des images avec le modèle IMAGES.",
+    "Rédigez le commentaire dans la langue cible.",
+    "Réalisez un montage vidéo commenté par les élèves.",
+    "Option : univers 360° avec Skybox AI, reliés dans H5P avec textes, images, vidéos ou quiz."],
+ v:"Skybox AI : nombre de créations gratuites limité et créations avec filigrane.",
+ r:[[16,"Imaginer un peuple"],[5,"Skybox AI et H5P"],[7,"Modèle IMAGES"]],see:["P7"]},
+
+{id:"I5",a:"inter",t:"Transformer un cours en jeu pédagogique",d:"4 séances",n:3,
+ dis:["Code","Toute discipline"],
+ o:"Confier à un groupe le projet de transformer un point de cours en jeu, en HTML ou en Python.",
+ tools:["HTML ou Python","Un assistant au choix"],
+ s:["Choisissez une notion d’un cours.",
+    "Le groupe rédige un cahier des charges : règles, questions, retours au joueur.",
+    "Génération d’un premier prototype avec l’IA.",
+    "Test par un autre groupe ; corrections dans le code et par prompt.",
+    "Présentation : ce qui vient de l’IA, ce qui vient du groupe."],
+ r:[[12,"Autre perspective : transformer un cours en jeu pédagogique"]],see:["C1"]},
+
+{id:"I6",a:"inter",t:"Règles d’usage et évaluation, en équipe",d:"1 réunion",n:2,
+ dis:["Toute l’équipe pédagogique"],
+ o:"Se mettre d’accord sur des niveaux d’usage de l’IA et scénariser une évaluation qui en intègre un.",
+ tools:["Prax-IA","Article de Margarida Romero"],
+ s:["Chacun fait le parcours de positionnement Prax-IA.",
+    "Mise en commun : quels niveaux d’usage voulons-nous ?",
+    "Choisissez une évaluation existante et scénarisez-la avec un usage défini de l’IA.",
+    "Lisez ensemble l’article « Usages créatifs de l’IA en éducation » de Margarida Romero.",
+    "Retenez des règles communes ; articulez-les avec la charte des élèves."],
+ r:[[17,"Évaluer à l’ère de l’IA"],[3,"Différents niveaux d’usage de l’IA"],[13,"Repenser les évaluations"]],see:["E3","P10"]},
+
+{id:"I7",a:"inter",t:"Révisions et auto-évaluation accompagnées",d:"1 séance",n:1,
+ dis:["Toute discipline"],
+ o:"Apprendre aux élèves à utiliser l’IA pour réviser sans lui déléguer l’effort.",
+ tools:["DuckDuckGo AI Chat ou Perplexity, sans compte"],
+ s:["Rappelez les règles : pas de compte, pas d’information personnelle.",
+    "Les élèves génèrent un quiz à partir de leur propre cours.",
+    "Ils se testent et notent leurs erreurs.",
+    "Ils vérifient les réponses avec le cours.",
+    "Bilan : l’outil a-t-il aidé à comprendre ou à éviter l’effort ?"],
+ v:"Modèles gratuits basiques et sujets aux erreurs : le cours reste la référence.",
+ r:[[17,"Pour l’élève : révisions, auto-évaluation"],[5,"Outils pour les élèves"],[3,"UNESCO : friction intellectuelle"]],see:["P6"]},
+
+
+/* ---------- ÉVALUATION : ÉVALUER LES ÉLÈVES À L’HEURE DE L’IA ---------- */
+{id:"V1",a:"eval",t:"Faire le point sur mes évaluations actuelles",d:"1 h",n:1,
+ o:"Repérer, dans les évaluations et devoirs que vous donnez déjà, ce qu’un élève peut désormais faire avec l’IA, et ce que votre note mesure alors.",
+ tools:["Prax-IA (Jeff Van de Poël)","Ressource sur les niveaux d’usage de l’IA"],
+ s:["Faites le parcours de positionnement Prax-IA, outil de positionnement pour l’évaluation.",
+    "Lisez la ressource « Différents niveaux d’usage de l’IA : des pistes pour redéfinir l’évaluation ».",
+    "Listez vos évaluations habituelles : contrôle en classe, devoir à la maison, exposé, dissertation, oral.",
+    "Pour chacune, notez ce qu’un élève pourrait produire avec l’aide d’une IA et ce que la note mesure réellement dans ce cas.",
+    "Choisissez celle à repenser en premier (voir V2)."],
+ r:[[17,"Évaluer à l’ère de l’IA : Prax-IA"],[3,"Différents niveaux d’usage de l’IA ; outil de positionnement pour l’évaluation"]],see:["V2","P10"]},
+
+{id:"V2",a:"eval",t:"Fixer dans la consigne l’usage de l’IA autorisé",d:"1 h 30",n:2,
+ o:"Repartir d’une évaluation existante et y inscrire explicitement le rôle de l’IA, pour que la note mesure ce que vous voulez mesurer.",
+ crit:["Le résultat","La manière dont l’élève interagit avec l’outil","L’usage qu’il fait des réponses obtenues"],
+ tools:["Article de Margarida Romero sur les usages créatifs de l’IA en éducation"],
+ s:["Partez d’une évaluation ou d’un devoir à la maison existant.",
+    "Décidez de l’usage de l’IA que vous autorisez ou attendez (par exemple : aucun, à une étape précise, tout au long) et écrivez-le dans la consigne : quel outil, à quelle étape, avec quelles limites.",
+    "Décidez ce que l’élève remet : sa production et, si vous voulez évaluer la démarche, ses échanges avec l’outil.",
+    "Rédigez la grille de critères (voir V10).",
+    "Appuyez-vous sur l’article de Margarida Romero."],
+ v:"Avec les élèves, restez sur des outils sans création de compte et sans information personnelle.",
+ r:[[17,"Scénariser une évaluation intégrant un usage défini de l’IA"],[13,"Repenser les évaluations et les travaux à la maison"],[5,"Outils pour et avec les élèves"]],see:["V1","V10","I6"]},
+
+{id:"V3",a:"eval",t:"Évaluer la démarche de recherche d’un élève",d:"1 séance",n:2,
+ o:"Noter la manière dont l’élève interroge un moteur de recherche à IA et exploite ce qu’il trouve, pas seulement le résultat final.",
+ crit:["Qualité, variété et intérêt des interactions","Usage fait des informations trouvées"],
+ tools:["Perplexity (version sans compte)"],
+ s:["À un moment d’une production, les élèves effectuent une recherche avec Perplexity.",
+    "Demandez-leur de conserver la trace de leurs échanges (captures ou copie du dialogue).",
+    "Évaluez les interactions : questions posées, reformulations, variété des angles.",
+    "Évaluez l’usage des informations trouvées : tri, recoupement, réutilisation dans la production.",
+    "Annoncez les critères aux élèves avant l’activité."],
+ v:"Perplexity est davantage un moteur de recherche sémantique qu’un assistant : utilisez la version sans compte avec les élèves.",
+ r:[[13,"Pistes de réflexion : recherche avec Perplexity"],[4,"Perplexity"],[5,"Version sans compte pour les élèves"]],see:["V10"]},
+
+{id:"V4",a:"eval",t:"Évaluer le regard critique : repérer les erreurs d’une production d’IA",d:"1 séance",n:2,
+ o:"Mesurer la capacité de l’élève à démontrer, vérifier et corriger, en prenant une production d’IA comme simple support.",
+ crit:["La manière dont l’élève parvient à ses fins","Son regard critique","La mise en évidence des erreurs"],
+ tools:["Un assistant au choix"],
+ s:["Faites réaliser une démonstration ou une tâche par une IA (calcul, analyse, résolution), avec ou sans erreurs volontaires.",
+    "L’élève travaille sur cette production : il la vérifie, la commente et signale les erreurs.",
+    "Il justifie chaque correction avec ses connaissances et ses sources de cours.",
+    "Vous évaluez la justesse de ses corrections et la qualité de ses justifications."],
+ v:"Vérifiez la production avant de la distribuer : l’IA peut aussi introduire des erreurs que vous n’aviez pas prévues.",
+ r:[[13,"Faire faire une démonstration par une IA et évaluer"]],see:["H3","V10"]},
+
+{id:"V5",a:"eval",t:"Évaluer la formulation d’un besoin : le prompt de l’élève",d:"1 séance",n:1,
+ o:"Apprécier si l’élève sait traduire une intention en consigne précise : la compétence évaluée est la formulation, pas l’image obtenue.",
+ crit:["Un prompt qui traduit une vision claire de ce qu’on attend","Les six dimensions du modèle IMAGES","La pertinence des affinages successifs"],
+ tools:["Outil d’image au choix (Craiyon, Stable Diffusion, Gemini…)"],
+ s:["Les élèves fabriquent une image d’un moment d’histoire, d’un concept de science ou d’un passage littéraire.",
+    "Ils remettent leur prompt final et les versions intermédiaires.",
+    "Utilisez IMAGES comme grille : Intention, Motif, Ambiance, Grain, Esthétique, Style.",
+    "Évaluez le prompt et ses affinages avant le rendu visuel.",
+    "Mise en commun : comparer des prompts et leurs résultats."],
+ r:[[13,"Fabriquer une image et évaluer la qualité du prompt"],[7,"Modèle IMAGES"]],see:["L2","P7"]},
+
+{id:"V6",a:"eval",t:"Évaluer une synthèse écrite après une lecture assistée",d:"1 séance",n:2,
+ o:"Vérifier ce que l’élève a compris d’un texte complexe : l’IA peut aider à la lecture, c’est la synthèse qui est évaluée.",
+ crit:["Compréhension du texte ou du site","Qualité de la synthèse rédigée","Éventuellement, la qualité des questions posées à l’IA"],
+ tools:["Un assistant au choix"],
+ s:["Les élèves utilisent l’IA pour comprendre un texte ou un site complexe.",
+    "Ils rédigent ensuite une courte synthèse, avec ou sans l’outil selon votre consigne.",
+    "Vous évaluez la synthèse et, si vous le demandez, les échanges qui l’ont précédée.",
+    "Variante : les élèves interagissent avec l’IA pour créer une histoire ou une biographie, évaluée sur la démarche."],
+ r:[[13,"Pistes de réflexion : comprendre un texte complexe ; créer une histoire, une biographie"]],see:["V10"]},
+
+{id:"V7",a:"eval",t:"Évaluation par les pairs : tester la production d’un autre groupe",d:"1 séance",n:2,
+ o:"Faire évaluer une carte mentale par un autre groupe, et évaluer à la fois la production et la qualité du retour.",
+ crit:["La carte mentale produite","La qualité du retour argumenté","Les améliorations décidées"],
+ tools:["Carte mentale exportée en .md","Un assistant au choix (pour interroger la carte)"],
+ s:["Chaque groupe fabrique une carte mentale qui présente un personnage ou un concept.",
+    "Un autre groupe la teste, par exemple en interrogeant une IA à partir du fichier .md.",
+    "Le groupe testeur rend un retour argumenté ; le groupe auteur améliore sa carte.",
+    "Vous évaluez la carte, le retour reçu et les modifications décidées."],
+ r:[[13,"Faire tester une carte mentale par d’autres groupes"],[16,"Philosophie : test croisé"]],see:["Ph1"]},
+
+{id:"V8",a:"eval",t:"Détecteurs d’IA : quelle place dans l’évaluation ?",d:"45 min",n:1,
+ o:"Décider si, et comment, vous vous appuyez sur un détecteur pour juger l’authenticité d’un travail d’élève.",
+ tools:["Détecteurs cités dans le document : Lucide IA, Scribbr, Winston AI, GPTZero, ZeroGPT, Compilatio, QuillBot, Undetectable AI, Copyleaks"],
+ s:["Relisez ce que dit le document : ces outils n’engagent qu’eux-mêmes, ne sont pas institutionnels, génèrent parfois des faux positifs et peuvent être contestés.",
+    "Testez-en un ou deux sur un texte que vous avez écrit vous-même pour voir ce qu’ils répondent.",
+    "Décidez de la place que vous leur donnez : simple indice à recouper, ou aucune.",
+    "Privilégiez des évaluations qui rendent l’usage visible : justification orale, échanges avec l’outil, brouillons (voir V2 et V9)."],
+ v:"Le résultat d’un détecteur n’est pas une preuve : l’élève peut le contester.",
+ r:[[5,"Les détecteurs d’IA"],[13,"Repenser les évaluations"]],see:["V2","V9"]},
+
+{id:"V9",a:"eval",t:"Évaluer à l’oral : ce qui vient de l’IA et ce qui vient de l’élève",d:"1 séance",n:2,
+ o:"Évaluer la production autant que la capacité de l’élève à en rendre compte.",
+ crit:["La production finale","La justification de ses choix face aux critiques","La distinction entre ce qui vient de l’IA et ce qui vient de sa propre analyse"],
+ tools:["Un assistant au choix"],
+ s:["Autorisez l’IA sur une étape précise d’une production (plan, carte, brouillon).",
+    "Prévoyez une courte soutenance : chaque élève ou groupe présente sa production finale et justifie ses choix.",
+    "Demandez de distinguer explicitement ce qui vient de l’IA de ce qui vient de sa propre analyse.",
+    "Évaluez la justification autant que la production."],
+ r:[[16,"Philosophie : soutenance orale"],[17,"Assistant méthodologique"],[13,"Repenser les évaluations"]],see:["Ph1","Ph3"]},
+
+{id:"V10",a:"eval",t:"Bâtir une grille de critères pour une production réalisée avec l’IA",d:"1 h",n:2,
+ o:"Assembler les critères des fiches V2 à V9 en une grille adaptée à votre discipline.",
+ tools:["Fiches V2 à V9"],
+ s:["Partez de l’évaluation à repenser (voir V1 et V2).",
+    "Choisissez parmi les critères proposés dans V2 à V9 : résultat, qualité des interactions avec l’outil, usage des informations, regard critique, justification orale, distinction entre apport de l’IA et analyse propre.",
+    "Répartissez le poids entre le résultat et la démarche selon ce que vous voulez mesurer.",
+    "Rédigez chaque critère en termes observables, lisibles par l’élève comme par vous.",
+    "Testez la grille sur deux ou trois copies ou oraux, puis ajustez."],
+ v:"Cette grille est une synthèse construite à partir des pistes du document, qui ne fournit pas de grille toute faite.",
+ r:[[13,"Repenser les évaluations et les travaux à la maison"],[17,"Scénariser une évaluation intégrant un usage défini de l’IA"]],see:["V2","I6"]}
+];
+
+/* ---------- Fiches rattachées à l’évaluation dans les autres parcours ---------- */
+var EVAL_IDS = ["P5","P6","P10","Ph1","La2","I6","I7"];
+DATA.forEach(function(f){ f.ev = EVAL_IDS.indexOf(f.id) > -1; });
+
+/* ---------- Ressources : liens du document d’accompagnement ---------- */
+function R(id,t,u,p,n){return {id:id,t:t,u:u,p:p,n:n};}
+var RES = [
+{id:"guides",t:"Cadres, guides et référentiels",items:[
+ R("cadre","L’IA en éducation, cadre d’usage (juin 2025)","https://www.education.gouv.fr/cadre-d-usage-de-l-ia-en-education-450647","3"),
+ R("brochure","Brochure du ministère de l’Éducation nationale","https://edunumrech.hypotheses.org/files/2024/04/MEN_DNE_brochure_IA_2024_web_fr.pdf","3"),
+ R("manuel","Manuel ouvert pour les enseignants (DANE)","https://www.ac-paris.fr/media/50031/download","3"),
+ R("unige","Guide sur l’IA générative de l’UNIGE","https://www.unige.ch/numerique/application/files/9017/5603/8626/Rapport_IA_Generatives_-_UNIGE_-_SEPTEMBRE_2024_15.556_x_22_cm.pdf","3"),
+ R("quebec","Utilisation pédagogique, éthique et légale de l’IA générative (gouvernement du Québec)","https://cdn-contenu.quebec.ca/cdn-contenu/education/Numerique/Guide-utilisation-pedagogique-ethique-legale-IA-personnel-enseignant.pdf","3"),
+ R("walter","IA et pensée critique en éducation (Walter, 2024 : traduction et extraits)","https://edunumrech.hypotheses.org/11444","3"),
+ R("unesco-ens","Référentiel de compétences en IA pour les enseignants (UNESCO)","https://unesdoc.unesco.org/ark:/48223/pf0000392681","3"),
+ R("unesco-app","Référentiel de compétences en IA pour les apprenants (UNESCO)","https://unesdoc.unesco.org/ark:/48223/pf0000392652","3"),
+ R("openai","Guide pour le prompt (OpenAI)","https://platform.openai.com/docs/guides/text?api-mode=responses","3"),
+ R("cnil-plan","CNIL : plan d’action","https://www.cnil.fr/fr/intelligence-artificielle-le-plan-daction-de-la-cnil","3"),
+ R("cnil-fiches","CNIL : fiches pratiques","https://www.cnil.fr/fr/les-fiches-pratiques-ia","3"),
+ R("francetravail","France Travail : les métiers de l’IA","https://www.francetravail.fr/actualites/le-dossier/les-metiers-de-demain/IA-quels-metiers.html","3")
+]},
+{id:"eval",t:"Évaluer les élèves à l’ère de l’IA",items:[
+ R("prax","Prax-IA : parcours de positionnement (Jeff Van de Poël)","https://ialliance.ch/prax-ia.html","3, 17"),
+ R("niveaux","Différents niveaux d’usage de l’IA : pistes pour redéfinir l’évaluation","https://margaridaromero.blog/2024/04/23/usages-creatifs-de-liappai6/","3"),
+ R("romero","Usages créatifs de l’IA en éducation (#PPai6), Margarida Romero","https://margaridaromero.wordpress.com/2024/04/23/usages-creatifs-de-liappai6/","17"),
+ R("friction","UNESCO : rapport sur le risque de perte de friction intellectuelle","https://www.unesco.org/en/articles/disappearance-unclear-question","3"),
+ R(null,"Détecteurs d’IA cités dans le document",null,"5","Lucide IA, Scribbr, Winston AI, GPTZero, ZeroGPT, Compilatio, QuillBot, Undetectable AI, Copyleaks. Le document ne donne pas de lien ; il précise que ces outils ne sont pas institutionnels et peuvent produire des faux positifs.")
+]},
+{id:"prompts",t:"Prompts, veille et culture numérique",items:[
+ R("actif","Modèle ACTIF pour structurer un prompt (numEDU)","https://actif.numedu.org/","4, 6"),
+ R("prompting","Banque de prompts pour les enseignants et les élèves (numEDU)","https://prompting.numedu.org/","4"),
+ R("exemples","Exemples de prompts (numEDU)","https://prompting.numedu.org/browse.php","6"),
+ R("uneia","Une IA par jour (Bertrand Formet)","http://www.uneiaparjour.fr/","4"),
+ R("magnard","Le prompt du mois (Magnard, Mickael Bertrand)","https://www.magnard.fr/article/les-prompts-pedagogiques","4"),
+ R("jourde","Assistant de prompts pour le vibe-coding (F. Jourde)","https://github.com/jourde/training/blob/main/ai/vibecoding.md","4, 12"),
+ R("algos","Dans les algorithmes : un regard critique","https://danslesalgorithmes.net/","4"),
+ R("lemonde","Tout comprendre à l’intelligence artificielle (Le Monde)","https://www.lemonde.fr/les-decodeurs/article/2024/04/20/tout-comprendre-a-l-intelligence-artificielle-cette-technologie-source-de-nombreux-malentendus_6228954_4355770.html","4"),
+ R("canope","Ressources et formations (Canopé)","https://www.reseau-canope.fr/ia-en-classe","4"),
+ R("acparis","L’intelligence artificielle dans l’éducation (académie de Paris)","https://www.ac-paris.fr/l-intelligence-artificielle-dans-l-education-130992","4")
+]},
+{id:"llm",t:"Assistants et modèles de langage",items:[
+ R("copilot","Copilot (Microsoft)","https://copilot.microsoft.com/","4"),
+ R("chatgpt","ChatGPT","https://chatgpt.com/","4"),
+ R("perplexity","Perplexity (moteur de recherche sémantique, utilisable sans compte)","https://www.perplexity.ai/","4, 5"),
+ R("gemini","Gemini","https://gemini.google.com/","4"),
+ R("notebooklm","NotebookLM (simple compte Google)","https://notebooklm.google.com/","4, 6"),
+ R("mistral","Mistral","https://chat.mistral.ai/","4"),
+ R("claude","Claude","https://claude.ai/","4","Limites d’usage en mode gratuit."),
+ R("artefacts","Artefacts de Claude","https://claude.ai/artifacts","4, 6"),
+ R("ddg","DuckDuckGo AI Chat (accès filtré, sans compte)","https://duckduckgo.com/?q=DuckDuckGo+AI+Chat&ia=chat&duckai=1&atb=v284-1","4, 5"),
+ R("firefox","Firefox : activer le panneau latéral d’assistants (ZDNet)","https://www.zdnet.fr/pratique/firefox-vous-permet-desormais-dacceder-a-votre-chatbot-dia-prefere-sans-changer-donglet-voici-comment-396628.htm","4")
+]},
+{id:"images",t:"Images, univers 360° et vidéo",items:[
+ R("midjourney","Midjourney (accès payant)","https://www.midjourney.com/home","4"),
+ R("designer","Microsoft Designer (si activé)","https://designer.microsoft.com/image-creator","4"),
+ R("canva","Canva","https://www.canva.com/dream-lab","4"),
+ R("craiyon","Craiyon (résultats basiques, utile en initiation)","https://www.craiyon.com/","4"),
+ R("stablediff","Instance ouverte de Stable Diffusion","https://stabledifffusion.com/features/ai-image-generator","5"),
+ R("cascade","Stable Cascade","https://huggingface.co/spaces/multimodalart/stable-cascade","5"),
+ R("perchance-gen","Perchance : générateurs","https://perchance.org/generators","5"),
+ R("perchance-img","Perchance : générateur d’images","https://perchance.org/ai-text-to-image-generator","5"),
+ R("skybox","Skybox AI : univers 360° (créations limitées et filigranées)","https://skybox.blockadelabs.com/","5"),
+ R("h5p-test","Exemple d’univers 360° relié avec H5P","https://kanaga.ridel.org/2024/09/11/du-texte-a-limmersion/","5"),
+ R("hedra","Hedra : vidéo (gratuit, génération plus longue)","https://www.hedra.com/app/video","5"),
+ R(null,"Runway : vidéo (accès payant)",null,"5"),
+ R("sdprompts","Exemples de prompts pour Stable Diffusion (en anglais)","https://gptfrance.ai/meilleurs-prompts-stable-diffusion-generation-image-ia/","7")
+]},
+{id:"cartes",t:"Cartes mentales, schémas, voix et quiz",items:[
+ R("mymarkmap","MyMarkMap (cartes mentales en Markdown)","https://mymarkmap.netlify.app/","8"),
+ R("mermaid","Mermaid (schémas)","https://mermaid.live/","8"),
+ R("gpt-schema","ChatGPT dédié aux cartes mentales et schémas","https://chatgpt.com/g/g-5QhhdsfDj-presentation-diagram-generator-by-showme","8"),
+ R("freeplane","Freeplane (export en Markdown)","https://sourceforge.net/projects/freeplane/files/freeplane%20stable/","9"),
+ R("framindmap","Framindmap (export en Markdown)","https://framindmap.org/abc/fr/","9"),
+ R("ttstool","TTS Tool (synthèse vocale)","https://ttstool.com/","9"),
+ R("ttsfree","TTS Free (synthèse vocale)","https://ttsfree.com/","9"),
+ R("ttsmaker","TTS Maker (synthèse vocale)","https://ttsmaker.com/fra","9"),
+ R("qcmcam","QCMCam (quiz à l’écran, cartes QR)","https://qcmcam.net/","11")
+]},
+{id:"carto",t:"Cartographie",items:[
+ R("umap","uMap","https://umap.openstreetmap.fr/fr/","11"),
+ R("storymap","Les storymaps : un outil de narration","https://cartonumerique.blogspot.com/2018/11/les-story-maps-un-outil-de-narration.html","11"),
+ R("tuto-umap","Tutoriel : générer des cartes avec l’IA","https://kanaga.ridel.org/2025/01/29/generer-des-cartes-avec-li-a/","11"),
+ R("magrit","Magrit","https://magrit.cnrs.fr/","12"),
+ R("tuto-magrit","Tutoriels vidéo pour Magrit, de l’initiation à l’usage de l’IA","https://kanaga.ridel.org/cartographie-numerique/","12, 13, 15"),
+ R("khartis","Khartis","https://www.sciencespo.fr/cartographie/khartis/","12")
+]},
+{id:"emc",t:"EMC, langues et sciences",items:[
+ R("seq-emc","Séquence EMC : Justice prédictive, éthique et IA","https://kanaga.ridel.org/2025/06/01/justice-predictive-ethique-et-ia/","13, 15"),
+ R("tm","Teachable Machine","https://teachablemachine.withgoogle.com/","15"),
+ R("textfx","TextFx de Google (anglais : poésie, slam)","https://textfx.withgoogle.com/","16"),
+ R("svt","Exemple SVT : résolution d’un exercice de génétique mendélienne","https://sites.google.com/view/svt-maroc/ia-et-svt","17")
+]},
+{id:"biblio",t:"Bibliographie raisonnée (sans lien dans le document)",items:[
+ R(null,"Gaspard Koenig, La fin de l’individu, voyage d’un philosophe au pays de l’intelligence artificielle",null,"3"),
+ R(null,"Ethan Mollick, Co-intelligence",null,"3"),
+ R(null,"Raphaël Doan, Si Rome n’avait pas chuté",null,"3"),
+ R(null,"Alessandro Baricco, The Game",null,"3"),
+ R(null,"Dominique Cardon, Culture numérique",null,"3"),
+ R(null,"Dominique Boullier, Sociologie du numérique (2e éd.)",null,"3"),
+ R(null,"Jean-Gabriel Ganascia, Le Mythe de la Singularité : faut-il craindre l’intelligence artificielle ?",null,"3"),
+ R(null,"Olivier Ertzscheid, Les IA à l’assaut du cyberespace",null,"3"),
+ R(null,"Marcello Vitali-Rosati, Éloge du bug : être libre à l’époque du numérique",null,"3"),
+ R(null,"Julien Gobin, L’individu, fin de parcours ? Le piège de l’intelligence artificielle",null,"3"),
+ R(null,"Shannon Vallor, AI Mirror",null,"3"),
+ R(null,"Daniel Andler, Intelligence artificielle, intelligence humaine : la double énigme",null,"3"),
+ R(null,"Arvind Narayanan, AI Snake Oil",null,"3"),
+ R(null,"Yann Le Cun, Quand la machine apprend",null,"3"),
+ R(null,"Léon XIV, Magnifica Humanitas",null,"3")
+]}
+];
+var RESBYID = {}; var NLIENS = 0;
+RES.forEach(function(g){ g.items.forEach(function(i){ if(i.id){ RESBYID[i.id] = i; } if(i.u){ NLIENS++; } }); });
+
+/* ---------- Questionnaire : configuration des recommandations ---------- */
+var Q = {
+  lvl:[{v:"1",t:"Débutant",s:"Peu ou pas d’usage d’un assistant IA"},
+       {v:"2",t:"Intermédiaire",s:"J’y recours de temps en temps pour préparer mes cours"},
+       {v:"3",t:"Avancé",s:"Je l’utilise régulièrement et j’ai testé des usages avec mes élèves"}],
+  mode:[{v:"seul",t:"Seul(e)",s:"Je me forme à mon rythme"},
+        {v:"equipe",t:"En équipe",s:"Avec des collègues de ma discipline ou d’autres"}]
+};
+var LVNAME = {1:"Débutant",2:"Intermédiaire",3:"Avancé"};
+var RECO_TEXT = {
+  1:"Commencez par les gestes de base (dialoguer avec un assistant, contextualiser un prompt, vous situer), puis testez un premier scénario simple en classe.",
+  2:"Vous dialoguez déjà avec l’IA : passez aux supports structurés (sources, cartes, quiz) et à des scénarios de classe avec des consignes claires.",
+  3:"Vous êtes à l’aise : privilégiez les projets (chatbot à partir d’une carte, cartographie, jeux) et la conception d’évaluations qui intègrent un usage défini de l’IA."
+};
+var T1   = {1:["P1","P2","P10"], 2:["P3","P4","P6"], 3:["P8","P9","P5"]};
+var SOLO3 = {1:["V1","V8","I7"], 2:["V2","V3","I7"], 3:["V10","V9","V4"]};
+var TEAM3 = {1:["I6","V1"], 2:["I6","V2"], 3:["I3","I6","V10"]};
+var RES_LVL = {
+  1:["cadre","actif","unesco-ens","cnil-fiches"],
+  2:["prompting","notebooklm","exemples","niveaux"],
+  3:["romero","friction","openai","walter"]
+};
+var RES_MAT = {
+  "Lettres":["craiyon","ttsmaker","mymarkmap"],
+  "Histoire":["umap","tuto-umap","storymap"],
+  "Géographie":["magrit","tuto-magrit","umap"],
+  "EMC":["tm","seq-emc","cnil-plan"],
+  "Philosophie":["mymarkmap","framindmap","freeplane"],
+  "Langues":["textfx","ddg","craiyon"],
+  "Code":["mermaid","mymarkmap","gpt-schema"],
+  "Sciences":["svt","perplexity","notebooklm"],
+  "autre":["notebooklm","ddg","mermaid"]
+};
+var RES_MODE = {equipe:["prax","niveaux"], seul:["uneia","magnard"]};
+var ans = {lvl:null, mat:null, mode:null};
+
+/* ---------- Rendu des fiches et des ressources ---------- */
+var st = {axe:"all", mat:"all", res:"all"};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function byId(id){for(var i=0;i<DATA.length;i++){if(DATA[i].id===id)return DATA[i];}return null;}
+
+function ficheHtml(f){
+  var dots = "●".repeat(f.n)+"○".repeat(3-f.n);
+  var tag = f.m ? '<span class="tagm">'+esc(f.m)+'</span>' : (f.dis ? '<span class="tagm">'+esc(f.dis.join(", "))+'</span>' : "");
+  var h = '<article class="fiche" data-a="'+f.a+'" id="f-'+f.id+'"><details><summary>'
+    + '<div class="ligne1"><span class="id">'+esc(f.id)+'</span><h3>'+esc(f.t)+'</h3></div>'
+    + '<p class="obj">'+esc(f.o)+'</p>'
+    + '<div class="meta"><span>'+esc(f.d)+'</span><span><span class="niv" role="img" aria-label="Niveau '+f.n+' sur 3">'+dots+'</span> '+NIV[f.n]+'</span>'+tag+'</div>'
+    + '</summary><div class="corps">';
+  if(f.tools && f.tools.length){h += '<p><strong class="lbl">Outils</strong>'+esc(f.tools.join(" ; "))+'</p>';}
+  if(f.crit && f.crit.length){h += '<p><strong class="lbl">Ce qui est évalué</strong>'+esc(f.crit.join(" ; "))+'</p>';}
+  h += '<ol>'+f.s.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ol>';
+  if(f.p){h += '<div class="prompt"><div class="ph"><strong>Prompt de départ</strong><button type="button" data-copy>Copier</button></div><pre>'+esc(f.p)+'</pre></div>';}
+  if(f.v){h += '<p class="vig"><strong class="lbl">Vigilance</strong>'+esc(f.v)+'</p>';}
+  h += '<p class="refs"><strong class="lbl">Dans le document</strong>'+f.r.map(function(x){return '<span>p. '+x[0]+', '+esc(x[1])+'</span>';}).join("")+'</p>';
+  if(f.see && f.see.length){
+    h += '<p class="voir"><strong class="lbl">Voir aussi</strong>'+f.see.map(function(id){var g=byId(id);return g?'<a href="#f-'+id+'" data-go="'+id+'">'+id+' '+esc(g.t)+'</a>':"";}).join("")+'</p>';
+  }
+  h += '</div></details></article>';
+  return h;
+}
+
+function resItemHtml(i){
+  var name = i.u
+    ? '<a href="'+esc(i.u)+'" target="_blank" rel="noopener noreferrer" title="S’ouvre dans un nouvel onglet">'+esc(i.t)+'</a>'
+    : '<span class="txt">'+esc(i.t)+'</span>';
+  return '<li>'+name+'<span class="pg">p. '+esc(i.p)+'</span>'+(i.n?'<span class="note">'+esc(i.n)+'</span>':'')+'</li>';
+}
+function resGroupHtml(g){
+  return '<section><h2 class="groupe" data-a="res">'+esc(g.t)+'</h2><ul class="res">'+g.items.map(resItemHtml).join("")+'</ul></section>';
+}
+
+function visible(){
+  return DATA.filter(function(f){
+    if(st.axe==="all") return true;
+    if(st.axe==="res") return false;
+    if(st.axe==="eval") return f.a==="eval" || f.ev;
+    if(f.a!==st.axe) return false;
+    if(st.axe==="disc" && st.mat!=="all" && f.m!==st.mat) return false;
+    return true;
+  });
+}
+
+function render(){
+  var list = visible(), out = "";
+  if(st.axe==="res"){
+    var resGroups = st.res==="all" ? RES : RES.filter(function(g){return g.id===st.res;});
+    out = resGroups.map(resGroupHtml).join("");
+  } else {
+    var groups = [];
+    var push = function(label,a,items){ if(items.length) groups.push({label:label,a:a,items:items}); };
+    var of = function(a){ return list.filter(function(f){return f.a===a;}); };
+    if(st.axe==="all"||st.axe==="perso") push(AXES.perso.label,"perso",of("perso"));
+    if(st.axe==="all"||st.axe==="disc"){
+      MATS.forEach(function(m){
+        push((st.axe==="all"?"Par discipline : ":"")+m,"disc",list.filter(function(f){return f.a==="disc"&&f.m===m;}));
+      });
+    }
+    if(st.axe==="all"||st.axe==="inter") push(AXES.inter.label,"inter",of("inter"));
+    if(st.axe==="all") push(AXES.eval.label,"eval",of("eval"));
+    if(st.axe==="eval"){
+      push("Évaluer les élèves : scénarios","eval",of("eval"));
+      push("Formats d’évaluation présents dans les autres parcours","eval",list.filter(function(f){return f.a!=="eval";}));
+    }
+    groups.forEach(function(g){
+      out += '<section><h2 class="groupe" data-a="'+g.a+'">'+esc(g.label)+'</h2>'+g.items.map(ficheHtml).join("")+'</section>';
+    });
+    if(st.axe==="eval"){
+      RES.forEach(function(g){ if(g.id==="eval"){ out += resGroupHtml({t:"Ressources sur l’évaluation",items:g.items}); } });
+    }
+  }
+  document.getElementById("liste").innerHTML = out;
+
+  document.getElementById("intro").innerHTML = '<div class="intro-axe" data-a="'+(st.axe==="all"?"perso":st.axe)+'"><p>'+esc(INTRO[st.axe])+'</p></div>';
+  var resCount = st.axe==="res" ? (st.res==="all" ? NLIENS : RES.filter(function(g){return g.id===st.res;})[0].items.length) : 0;
+  document.getElementById("count").textContent = st.axe==="res" ? resCount+" lien"+(resCount>1?"s":"") : list.length+" fiche"+(list.length>1?"s":"");
+
+  var counts = {all:DATA.length,perso:0,disc:0,inter:0,eval:0};
+  DATA.forEach(function(f){ counts[f.a]++; if(f.a!=="eval" && f.ev){ counts.eval++; } });
+  var btns = '<button type="button" data-axe="all" aria-pressed="'+(st.axe==="all")+'">Toutes<small>'+counts.all+' fiches</small></button>';
+  ["perso","disc","inter","eval"].forEach(function(k){
+    btns += '<button type="button" data-axe="'+k+'" aria-pressed="'+(st.axe===k)+'">'+AXES[k].label+'<small>'+counts[k]+' fiches</small></button>';
+  });
+  btns += '<button type="button" data-axe="res" aria-pressed="'+(st.axe==="res")+'">'+AXES.res.label+'<small>'+NLIENS+' liens</small></button>';
+  document.getElementById("axes").innerHTML = btns;
+
+  var mats = document.getElementById("mats");
+  if(st.axe==="disc"){
+    mats.hidden = false;
+    var mh = '<button type="button" data-mat="all" aria-pressed="'+(st.mat==="all")+'">Toutes les matières</button>';
+    MATS.forEach(function(m){
+      var c = DATA.filter(function(f){return f.m===m;}).length;
+      mh += '<button type="button" data-mat="'+esc(m)+'" aria-pressed="'+(st.mat===m)+'">'+esc(m)+' ('+c+')</button>';
+    });
+    mats.innerHTML = mh;
+  } else { mats.hidden = true; mats.innerHTML = ""; }
+
+  var restypes = document.getElementById("restypes");
+  if(st.axe==="res"){
+    restypes.hidden = false;
+    var rh = '<button type="button" data-res="all" aria-pressed="'+(st.res==="all")+'">Tous les types ('+NLIENS+')</button>';
+    RES.forEach(function(g){
+      rh += '<button type="button" data-res="'+esc(g.id)+'" aria-pressed="'+(st.res===g.id)+'">'+esc(g.t)+' ('+g.items.length+')</button>';
+    });
+    restypes.innerHTML = rh;
+  } else { restypes.hidden = true; restypes.innerHTML = ""; }
+}
+
+/* ---------- Recommandations ---------- */
+function matches(f, mat){
+  if(!f.dis) return false;
+  return f.dis.some(function(d){
+    return d===mat || (d==="Histoire-Géographie" && (mat==="Histoire"||mat==="Géographie"));
+  });
+}
+function closest(pool, lvl, k){
+  return pool.map(function(f,i){return {f:f,i:i,d:Math.abs(f.n-lvl)};})
+    .sort(function(a,b){return a.d-b.d || a.i-b.i;})
+    .slice(0,k).map(function(x){return x.f.id;});
+}
+function pickMat(mat, lvl, k){
+  return closest(DATA.filter(function(f){return f.a==="disc" && f.m===mat;}), lvl, k);
+}
+function pickInter(mat, lvl, k, excl){
+  var pool = DATA.filter(function(f){
+    if(f.a!=="inter" || excl.indexOf(f.id)>-1) return false;
+    return mat ? matches(f,mat) : true;
+  });
+  return closest(pool, lvl, k);
+}
+
+function reco(lvl, mat, mode){
+  var used = [];
+  function take(ids){
+    var out = [];
+    ids.forEach(function(id){ if(id && used.indexOf(id)<0 && byId(id)){ used.push(id); out.push(id); } });
+    return out;
+  }
+  var t1 = take(T1[lvl]);
+  var t2 = (mat==="autre") ? take(pickInter(null,lvl,3,used.concat(["I6","I7"]))) : take(pickMat(mat,lvl,3));
+  var t3src = (mode==="seul") ? SOLO3[lvl] : TEAM3[lvl].concat(mat==="autre" ? [] : pickInter(mat,lvl,1,used.concat(TEAM3[lvl])));
+  var t3 = take(t3src);
+  var rids = [];
+  RES_LVL[lvl].concat(RES_MAT[mat]||[], RES_MODE[mode]).forEach(function(id){ if(rids.indexOf(id)<0 && RESBYID[id]) rids.push(id); });
+  return {t1:t1, t2:t2, t3:t3, res:rids};
+}
+
+function raccourciHtml(id){
+  var f = byId(id); if(!f) return "";
+  return '<li><button type="button" class="raccourci" data-go="'+id+'" data-a="'+f.a+'"><span class="id">'+esc(id)+'</span><span class="rt">'+esc(f.t)+'</span><span class="rd">'+esc(f.d)+'</span></button></li>';
+}
+function tempsHtml(n, a, titre, sous, ids){
+  if(!ids.length) return "";
+  return '<li data-a="'+a+'"><h4>Temps '+n+'. '+esc(titre)+'</h4><p class="t-sub">'+esc(sous)+'</p><ul class="raccourcis">'+ids.map(raccourciHtml).join("")+'</ul></li>';
+}
+
+function renderResult(){
+  var box = document.getElementById("resultat");
+  var done = (ans.lvl?1:0)+(ans.mat?1:0)+(ans.mode?1:0);
+  if(done<3){
+    box.innerHTML = '<p class="attente">'+(done ? done+' réponse'+(done>1?'s':'')+' sur 3. ' : '')+'Répondez aux trois questions pour afficher votre parcours.</p>';
+    return;
+  }
+  var r = reco(ans.lvl, ans.mat, ans.mode);
+  var matLabel = ans.mat==="autre" ? "plusieurs disciplines" : ans.mat;
+  var modeLabel = ans.mode==="seul" ? "seul(e)" : "en équipe";
+  var t2titre = ans.mat==="autre" ? "En classe, en croisant les disciplines" : "En classe : "+ans.mat;
+  var t2sous  = ans.mat==="autre" ? "Scénarios interdisciplinaires choisis selon votre niveau" : "Scénarios de votre discipline choisis selon votre niveau";
+  var t3titre = ans.mode==="seul" ? "Prolonger et repenser l’évaluation" : "Avancer en équipe et repenser l’évaluation";
+  var t3sous  = ans.mode==="seul"
+    ? "Suggestion : une fiche à la fois, et gardez vos prompts qui marchent."
+    : "Suggestion : chaque collègue teste une fiche, puis mise en commun.";
+  var h = '<div class="resultat"><h3>Votre parcours : '+LVNAME[ans.lvl]+', '+esc(matLabel)+', '+modeLabel+'</h3>'
+    + '<p class="synth">'+esc(RECO_TEXT[ans.lvl])+'</p>'
+    + '<ol class="temps">'
+    + tempsHtml(1,"perso","Prendre en main","Pratique personnelle",r.t1)
+    + tempsHtml(2,ans.mat==="autre"?"inter":"disc",t2titre,t2sous,r.t2)
+    + tempsHtml(3,"eval",t3titre,t3sous,r.t3)
+    + '</ol>'
+    + '<h4 class="rt-res">Ressources à ouvrir en priorité</h4><p class="liens">'
+    + r.res.map(function(id){var i=RESBYID[id];return '<a class="lien" href="'+esc(i.u)+'" target="_blank" rel="noopener noreferrer">'+esc(i.t)+'<small>p. '+esc(i.p)+'</small></a>';}).join("")
+    + '</p>'
+    + '<div class="acces"><strong>Accès direct</strong>'
+    + '<button type="button" data-axe="all" data-scroll>Toutes les fiches ('+DATA.length+')</button>'
+    + '<button type="button" data-axe="eval" data-scroll>Évaluer les élèves</button>'
+    + '<button type="button" data-axe="res" data-scroll>Toutes les ressources ('+NLIENS+')</button>'
+    + '</div></div>';
+  box.innerHTML = h;
+}
+
+function pill(name,v,t,s){
+  return '<label class="pill"><input type="radio" name="'+name+'" value="'+esc(v)+'"><span>'+esc(t)+(s?'<small>'+esc(s)+'</small>':'')+'</span></label>';
+}
+function buildQuestionnaire(){
+  document.getElementById("q-lvl").innerHTML = Q.lvl.map(function(o){return pill("q-lvl",o.v,o.t,o.s);}).join("");
+  document.getElementById("q-mat").innerHTML = MATS.concat(["autre"]).map(function(m){return pill("q-mat",m,m==="autre"?"Autre ou plusieurs disciplines":m,"");}).join("");
+  document.getElementById("q-mode").innerHTML = Q.mode.map(function(o){return pill("q-mode",o.v,o.t,o.s);}).join("");
+}
+
+/* ---------- Interactions ---------- */
+function setAll(open){
+  var ds = document.querySelectorAll("#liste details");
+  for(var i=0;i<ds.length;i++){ ds[i].open = open; }
+}
+function fallbackSelect(pre, btn){
+  try{
+    var rg = document.createRange(); rg.selectNodeContents(pre);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(rg);
+    btn.textContent = "Sélectionné, copiez avec Ctrl+C";
+  }catch(e){ btn.textContent = "Copie impossible"; }
+}
+
+document.addEventListener("click", function(e){
+  var t = e.target;
+  var b = t.closest ? t.closest("button, a[data-go]") : null;
+  if(!b) return;
+  if(b.id==="resetQ"){
+    var ins = document.querySelectorAll(".parcours input[type=radio]");
+    for(var i=0;i<ins.length;i++){ ins[i].checked = false; }
+    ans = {lvl:null, mat:null, mode:null};
+    renderResult();
+    return;
+  }
+  if(b.hasAttribute("data-axe")){
+    st.axe = b.getAttribute("data-axe"); st.mat = "all"; st.res = "all"; render();
+    if(b.hasAttribute("data-scroll")){
+      document.getElementById("navigation").scrollIntoView({block:"start"});
+    } else {
+      var nb = document.querySelector('#axes [data-axe="'+st.axe+'"]'); if(nb){ nb.focus(); }
+    }
+    return;
+  }
+  if(b.hasAttribute("data-mat")){
+    st.mat = b.getAttribute("data-mat"); render();
+    var mb = document.querySelectorAll("#mats button");
+    for(var j=0;j<mb.length;j++){ if(mb[j].getAttribute("data-mat")===st.mat){ mb[j].focus(); } }
+    return;
+  }
+  if(b.hasAttribute("data-res")){
+    st.res = b.getAttribute("data-res"); render();
+    var rb = document.querySelectorAll("#restypes button");
+    for(var k=0;k<rb.length;k++){ if(rb[k].getAttribute("data-res")===st.res){ rb[k].focus(); } }
+    return;
+  }
+  if(b.hasAttribute("data-copy")){
+    var pre = b.closest(".prompt").querySelector("pre");
+    try{
+      navigator.clipboard.writeText(pre.textContent).then(function(){
+        b.textContent = "Copié"; setTimeout(function(){b.textContent="Copier";},1800);
+      }, function(){ fallbackSelect(pre,b); });
+    }catch(err){ fallbackSelect(pre,b); }
+    return;
+  }
+  if(b.hasAttribute("data-go")){
+    e.preventDefault();
+    var id = b.getAttribute("data-go"); var f = byId(id);
+    if(!f) return;
+    var stays = st.axe==="all"
+      || (st.axe==="eval" && (f.a==="eval" || f.ev))
+      || (st.axe===f.a && (st.axe!=="disc" || st.mat==="all" || st.mat===f.m));
+    if(!stays){ st.axe = f.a; st.mat = f.m || "all"; render(); }
+    var el = document.getElementById("f-"+id);
+    if(el){ el.querySelector("details").open = true; el.scrollIntoView({block:"start"}); }
+    return;
+  }
+});
+
+document.addEventListener("change", function(e){
+  var t = e.target;
+  if(!t || t.type!=="radio") return;
+  if(t.name==="q-lvl"){ ans.lvl = parseInt(t.value,10); }
+  if(t.name==="q-mat"){ ans.mat = t.value; }
+  if(t.name==="q-mode"){ ans.mode = t.value; }
+  renderResult();
+});
+
+document.getElementById("openAll").addEventListener("click", function(){ setAll(true); });
+document.getElementById("closeAll").addEventListener("click", function(){ setAll(false); });
+document.getElementById("printBtn").addEventListener("click", function(){ try{ window.print(); }catch(e){} });
+
+var wasClosed = [];
+window.addEventListener("beforeprint", function(){
+  wasClosed = [];
+  var ds = document.querySelectorAll("#liste details");
+  for(var i=0;i<ds.length;i++){ if(!ds[i].open){ wasClosed.push(ds[i]); ds[i].open = true; } }
+});
+window.addEventListener("afterprint", function(){
+  wasClosed.forEach(function(d){ d.open = false; });
+  wasClosed = [];
+});
+
+buildQuestionnaire();
+renderResult();
+render();
+</script>
+</body>
+</html>
